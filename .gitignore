@@ -1,0 +1,52 @@
+/.phpunit.cache
+/node_modules
+vite.config.js.timestamp-*.mjs
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+/graphify-out
+/backups
+/_quarantine*
+*.sql
+*.sql.gz
+.env
+.env.backup
+.env.production
+.env.cpanel-notes
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# Raw source-photo dumps used to produce the optimized assets under
+# storage/app/public and public/images - not meant to enter git history.
+/PPID
+/fasilitas
+/logo maskapai
+/output
+*.DNG
+
+# Local deployment build output (zip archives for manual cPanel upload).
+/deploy-artifacts
+*.zip
+/.playwright-cli
+# Local agent/tooling notes and generated QA exports.
+/AGENTS.md
+/*.md
+!/README.md
+/.agents/skills
+/.codex
+/anti-slop
+/desktoptest.pdf
+/mobiletest.pdf
+/2. STANDAR PELAYANAN TAHUN 2025 ACC DBU.pdf
+

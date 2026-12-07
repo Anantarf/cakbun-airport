@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+[x-cloak] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Palet resmi dari desain Figma (src/index.css) */
+  --color-navy: #0c2d6b;
+  --color-navy-dark: #091f4a;
+  --color-navy-light: #1a4799;
+  --color-gold: #F2A900;
+  --color-gold-light: #FFC627;
+  --color-gold-dark: #C08700;
+  --color-gold-ink: #805600;
+  --color-sky: #1e6fb5;
+  --color-sky-dark: #154f82;
+  --color-surface: #f5f7fb;
+  --color-border-soft: #e2e7f0;
+  --color-text-main: #1a1e2c;
+  --color-text-muted: #5c657a;
+  --color-success: #087443;
+  --color-success-soft: #e7f6ee;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdf0ef;
+
+  /* blue-* dipetakan ke palet navy yang sama, supaya markup lama (bg-blue-900 dst) ikut konsisten */
+  --color-blue-50: #eef2f8;
+  --color-blue-100: #dce5f1;
+  --color-blue-200: #b9cbe3;
+  --color-blue-300: #8faed0;
+  --color-blue-400: #4a7fc2;
+  --color-blue-500: #1e6fb5;
+  --color-blue-600: #1a4799;
+  --color-blue-700: #123a80;
+  --color-blue-800: #0c2d6b;
+  --color-blue-900: #091f4a;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.card-title {
+  @apply text-xl font-bold text-navy-dark;
+}
+
+.subsection-title {
+  @apply text-xl md:text-2xl font-extrabold text-navy-dark;
+}
+
+.surface-card {
+  @apply rounded-xl border border-border-soft bg-white;
+}
+
+.surface-card--interactive {
+  @apply transition-colors duration-200 hover:border-gold/60;
+}
+
+.carousel-indicator::before {
+  content: '';
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: auto;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+}
+
+.carousel-indicator[aria-selected=true]::before {
+  background: var(--color-navy);
+}
+
+.carousel-indicator:hover::before {
+  background: var(--color-navy-light);
+}
+
+/* Custom Typography Styling for Content */
+.prose img {
+  @apply rounded-xl shadow-md mx-auto my-6 border border-gray-100 object-contain max-h-[600px];
+}
+
+.prose iframe {
+  @apply w-full aspect-video rounded-xl shadow-md my-6;
+}
+
+.prose h2, .prose h3 {
+  @apply text-navy-dark mt-6 mb-3 font-bold;
+}
+
+.partner-marquee {
+  position: relative;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  overflow: hidden;
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+}
+
+.partner-marquee::before,
+.partner-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: clamp(5rem, 14vw, 13rem);
+  height: 100%;
+  pointer-events: none;
+}
+
+.partner-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-surface), transparent);
+}
+
+.partner-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-surface), transparent);
+}
+
+.partner-marquee__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  animation: partner-marquee 46s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee__item {
+  display: flex;
+  width: clamp(7rem, 10vw, 9rem);
+  height: 3.5rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  filter: grayscale(0.2);
+  transition: opacity 200ms ease-out, filter 200ms ease-out, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.partner-marquee__item:hover {
+  opacity: 1;
+  filter: grayscale(0) drop-shadow(0 6px 12px rgba(12, 45, 107, 0.14));
+  transform: translateY(-5px) scale(1.12);
+  z-index: 10;
+}
+
+.partner-marquee__logo {
+  width: auto;
+  max-width: 100%;
+  max-height: 2.75rem;
+  object-fit: contain;
+}
+
+.partner-marquee__item--wings-air .partner-marquee__logo,
+.partner-marquee__item--citilink .partner-marquee__logo {
+  max-width: 8rem;
+}
+
+.partner-marquee__fallback {
+  color: var(--color-text-muted);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+@keyframes partner-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .partner-marquee {
+    overflow-x: auto;
+    padding-inline: 1rem;
+  }
+
+  .partner-marquee::before,
+  .partner-marquee::after {
+    display: none;
+  }
+
+  .partner-marquee__track {
+    min-width: max-content;
+    animation: none !important;
+  }
+}
