@@ -4,12 +4,12 @@
     "src": "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
   },
   "resources/css/app.css": {
-    "file": "assets/app-D2l8ZLqw.css",
+    "file": "assets/app-Dr39oSjV.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CXdziPN7.js",
+    "file": "assets/app-C4GI8rm6.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

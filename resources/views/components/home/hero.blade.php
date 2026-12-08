@@ -24,7 +24,7 @@
         <div class="relative max-w-7xl mx-auto px-4 w-full h-full flex flex-col items-center justify-center pt-20 sm:pt-24 pb-6 sm:pb-8">
             <div class="text-center w-full flex-1 flex flex-col justify-center items-center mt-10 sm:mt-14 md:mt-16">
                 <h2 x-show="show" x-cloak x-transition:enter="transition ease-out duration-300 delay-75" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="font-sans text-white text-xl sm:text-3xl lg:text-4xl font-semibold uppercase tracking-[0.12em] mb-3 sm:mb-6">Bandar Udara</h2>
-                <h1 x-show="show" x-cloak x-transition:enter="transition ease-out duration-300 delay-100" x-transition:enter-start="opacity-0 scale-[0.98] translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0" class="font-sans text-white text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-none drop-shadow-lg mb-6 sm:mb-10">Cakrabhuwana</h1>
+                <h1 x-show="show" x-cloak x-transition:enter="transition ease-out duration-300 delay-100" x-transition:enter-start="opacity-0 scale-[0.98] translate-y-4" x-transition:enter-end="opacity-100 scale-100 translate-y-0" class="font-sans text-white text-[clamp(2.25rem,8.5vw,5.25rem)] font-bold tracking-tight leading-none drop-shadow-lg mb-6 sm:mb-10 max-w-full px-2">Cakrabhuwana</h1>
 
                 <!-- Weather Widget -->
                 <div x-data="weatherWidget" x-init="fetchWeather()"

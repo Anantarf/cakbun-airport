@@ -24,10 +24,12 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\PreviewController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\WeatherController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/weather', WeatherController::class)->name('weather');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // Search (with rate limit)
