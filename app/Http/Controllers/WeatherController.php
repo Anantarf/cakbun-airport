@@ -53,7 +53,7 @@ class WeatherController extends Controller
             }
 
             $now = Carbon::now('UTC');
-            $closest = $slots->sortBy(function (array $slot) use ($now): int {
+            $closest = $slots->sortBy(function (array $slot) use ($now): float {
                 return abs(Carbon::parse($slot['datetime'])->diffInSeconds($now, false));
             })->first();
 
