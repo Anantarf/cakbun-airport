@@ -24,8 +24,8 @@
                 <div>
                     <label for="status_code" class="block text-sm font-semibold text-text-main mb-1.5">Kode HTTP</label>
                     <select id="status_code" name="status_code" class="w-full rounded-xl border border-border-soft px-3.5 py-2.5 text-sm focus:border-navy focus:outline-none">
-                        <option value="301" @selected((int) old('status_code', $redirect->status_code) === 301)>301 — Permanen</option>
-                        <option value="302" @selected((int) old('status_code', $redirect->status_code) === 302)>302 — Sementara</option>
+                        <option value="301" @selected((int) old('status_code', $redirect->status_code) === 301)>301: Permanen</option>
+                        <option value="302" @selected((int) old('status_code', $redirect->status_code) === 302)>302: Sementara</option>
                     </select>
                 </div>
                 <div class="flex items-end pb-2">

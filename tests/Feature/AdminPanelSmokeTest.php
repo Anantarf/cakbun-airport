@@ -78,7 +78,7 @@ class AdminPanelSmokeTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Aksi Cepat (Tahap 1)');
+            ->assertSee('Aksi Cepat');
     }
 
     public function test_admin_can_crud_post_with_auto_webp_upload(): void

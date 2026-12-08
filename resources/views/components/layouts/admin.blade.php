@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ $title }} — Admin Bandara Cakrabhuwana</title>
+    <title>{{ $title }} - Admin Bandara Cakrabhuwana</title>
     <link rel="icon" href="{{ asset('images/logo-blu.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -43,7 +43,7 @@
 
             <nav class="flex-1 px-3 py-4 space-y-6 overflow-y-auto">
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-text-muted">Utama</div>
+                    <div class="px-3 mb-2 text-xs font-semibold text-text-muted">Utama</div>
                     <a
                         href="{{ route('admin.dashboard') }}"
                         class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-navy text-white' : 'text-text-main hover:bg-surface hover:text-navy' }}"
@@ -54,7 +54,7 @@
                 </div>
 
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-text-muted">Konten & Operasional</div>
+                    <div class="px-3 mb-2 text-xs font-semibold text-text-muted">Konten & Operasional</div>
                     <div class="space-y-1">
                         <a
                             href="{{ route('admin.posts.index') }}"
@@ -116,7 +116,7 @@
                 </div>
 
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-text-muted">Layanan & Sistem</div>
+                    <div class="px-3 mb-2 text-xs font-semibold text-text-muted">Layanan & Sistem</div>
                     <div class="space-y-1">
                         <a
                             href="{{ route('admin.ppid.index') }}"

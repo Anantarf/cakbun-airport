@@ -144,7 +144,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
             </span>
-            <span class="text-xs font-bold text-navy/70 uppercase tracking-wide">Jam Pelayanan: Senin–Jumat, 08.00–16.00 WIB</span>
+            <span class="text-xs font-semibold text-navy/70">Jam Pelayanan: Senin–Jumat, 08.00–16.00 WIB</span>
         </div>
     </div>
 

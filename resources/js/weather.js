@@ -7,7 +7,7 @@ export default function weatherWidget() {
         async fetchWeather() {
             try {
                 // Titik ARP Bandara Cakrabhuwana (CBN): -6.756583, 108.539964
-                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.756583&longitude=108.539964&current_weather=true');
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.756583&longitude=108.539964&current_weather=true&timezone=Asia%2FJakarta');
                 const data = await res.json();
                 const current = data.current_weather;
                 this.temp = Math.round(current.temperature) + '°C';

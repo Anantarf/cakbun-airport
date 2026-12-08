@@ -1,30 +1,30 @@
 <x-layouts.admin title="Dashboard">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="surface-card p-5">
-            <div class="text-xs font-semibold text-text-muted uppercase tracking-wide">Berita</div>
+            <div class="text-xs font-semibold text-text-muted">Berita</div>
             <div class="mt-2 flex items-baseline gap-2">
-                <span class="text-3xl font-extrabold text-navy-dark">{{ $stats['posts_total'] }}</span>
-                <span class="text-xs font-medium text-success">{{ $stats['posts_published'] }} terbit</span>
+                <span class="text-3xl font-extrabold text-navy-dark tabular-nums">{{ $stats['posts_total'] }}</span>
+                <span class="text-xs font-medium text-success tabular-nums">{{ $stats['posts_published'] }} terbit</span>
             </div>
         </div>
         <div class="surface-card p-5">
-            <div class="text-xs font-semibold text-text-muted uppercase tracking-wide">Halaman Publik</div>
-            <div class="mt-2 text-3xl font-extrabold text-navy-dark">{{ $stats['pages_total'] }}</div>
+            <div class="text-xs font-semibold text-text-muted">Halaman Publik</div>
+            <div class="mt-2 text-3xl font-extrabold text-navy-dark tabular-nums">{{ $stats['pages_total'] }}</div>
         </div>
         <div class="surface-card p-5">
-            <div class="text-xs font-semibold text-text-muted uppercase tracking-wide">Jadwal Aktif</div>
-            <div class="mt-2 text-3xl font-extrabold text-navy-dark">{{ $stats['flights_active'] }}</div>
+            <div class="text-xs font-semibold text-text-muted">Jadwal Aktif</div>
+            <div class="mt-2 text-3xl font-extrabold text-navy-dark tabular-nums">{{ $stats['flights_active'] }}</div>
         </div>
         <div class="surface-card p-5">
-            <div class="text-xs font-semibold text-text-muted uppercase tracking-wide">Pesan Kontak</div>
-            <div class="mt-2 text-3xl font-extrabold text-navy-dark">{{ $stats['messages_total'] }}</div>
+            <div class="text-xs font-semibold text-text-muted">Pesan Kontak</div>
+            <div class="mt-2 text-3xl font-extrabold text-navy-dark tabular-nums">{{ $stats['messages_total'] }}</div>
         </div>
     </div>
 
     <div class="surface-card p-6">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
             <div>
-                <h2 class="text-base font-extrabold text-navy-dark">Aksi Cepat (Tahap 1)</h2>
+                <h2 class="text-base font-extrabold text-navy-dark">Aksi Cepat</h2>
                 <p class="text-xs text-text-muted mt-0.5">Kelola berita, halaman informasi, dan jadwal penerbangan. Upload gambar otomatis dikonversi ke WebP.</p>
             </div>
             <div class="flex flex-wrap gap-2">

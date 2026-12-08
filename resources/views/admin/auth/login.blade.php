@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>Masuk Admin — Bandara Cakrabhuwana (CBN)</title>
+    <title>Masuk Admin - Bandara Cakrabhuwana (CBN)</title>
     <link rel="icon" href="{{ asset('images/logo-blu.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

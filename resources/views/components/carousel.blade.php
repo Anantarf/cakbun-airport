@@ -94,7 +94,7 @@ x-init="startAutoplay()"
                      @click="openModal()"
                      :title="'Klik untuk memperbesar ' + (item.title || 'Penghargaan')">
 
-                    <div class="relative bg-white rounded-xl shadow-md border border-gray-200/90 p-2 sm:p-3 transition-transform duration-300 group-hover:scale-[1.015] group-hover:shadow-lg">
+                    <div class="relative bg-white rounded-xl shadow-md border border-gray-200/90 p-2 sm:p-3 transition-shadow duration-200 group-hover:shadow-lg">
                         <img :src="item.image"
                              loading="lazy"
                              class="max-w-full max-h-[240px] sm:max-h-[300px] md:max-h-[360px] w-auto h-auto object-contain rounded-lg select-none"
@@ -139,7 +139,7 @@ x-init="startAutoplay()"
             <!-- Prev Button -->
             <button type="button"
                     @click="prev(true)"
-                    class="order-2 sm:order-1 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-gray-200 bg-white text-navy-dark hover:text-navy hover:bg-gray-50 hover:border-navy/30 transition-all font-semibold text-xs sm:text-sm shadow-xs focus:ring-2 focus:ring-navy/20 focus:outline-hidden"
+                    class="order-2 sm:order-1 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-gray-200 bg-white text-navy-dark hover:text-navy hover:bg-gray-50 hover:border-navy/30 transition-colors font-semibold text-xs sm:text-sm shadow-xs focus:ring-2 focus:ring-navy/20 focus:outline-hidden"
                     aria-label="Penghargaan sebelumnya">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -165,7 +165,7 @@ x-init="startAutoplay()"
             <!-- Next Button -->
             <button type="button"
                     @click="next(true)"
-                    class="order-3 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-gray-200 bg-white text-navy-dark hover:text-navy hover:bg-gray-50 hover:border-navy/30 transition-all font-semibold text-xs sm:text-sm shadow-xs focus:ring-2 focus:ring-navy/20 focus:outline-hidden"
+                    class="order-3 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border border-gray-200 bg-white text-navy-dark hover:text-navy hover:bg-gray-50 hover:border-navy/30 transition-colors font-semibold text-xs sm:text-sm shadow-xs focus:ring-2 focus:ring-navy/20 focus:outline-hidden"
                     aria-label="Penghargaan berikutnya">
                 <span>Selanjutnya</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

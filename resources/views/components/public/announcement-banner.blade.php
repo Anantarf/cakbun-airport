@@ -58,7 +58,7 @@
                  x-transition:enter="transition ease-out duration-400"
                  x-transition:enter-start="opacity-0 -translate-y-2"
                  x-transition:enter-end="opacity-100 translate-y-0"
-                 x-transition:leave="transition-all ease-in-out duration-500 overflow-hidden"
+                 x-transition:leave="transition-opacity ease-in-out duration-300 overflow-hidden"
                  x-transition:leave-start="opacity-100 max-h-16 py-1.5"
                  x-transition:leave-end="opacity-0 max-h-0 py-0"
                  class="{{ $topBarConfig['bg'] }} px-3 sm:px-4 py-1 sm:py-1.5 text-xs relative z-40">

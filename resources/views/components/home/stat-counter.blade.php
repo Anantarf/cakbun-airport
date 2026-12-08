@@ -8,5 +8,5 @@
         {{ $slot }}
     </div>
     <div class="text-4xl font-bold text-navy mb-2 tabular-nums stat-counter" data-target="{{ $value }}">0</div>
-    <div class="text-text-muted font-medium uppercase tracking-wide text-sm">{{ $label }}</div>
+    <div class="text-text-muted font-medium text-sm">{{ $label }}</div>
 </div>
