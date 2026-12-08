@@ -77,7 +77,7 @@
         'iataCode' => 'CBN',
         'icaoCode' => 'WICD',
         'url' => url('/'),
-        'logo' => asset('images/logo-blu.png'),
+        'logo' => asset('images/logo-header.png'),
         'image' => asset('images/hero/hero1.jpg'),
         'sameAs' => [
             'https://id.wikipedia.org/wiki/Bandar_Udara_Cakrabhuwana',
@@ -106,7 +106,7 @@
         'name' => 'UPBU Kelas III Cakrabhuwana',
         'alternateName' => 'Kantor UPBU Kelas III Cakrabhuwana Cirebon',
         'url' => url('/'),
-        'logo' => asset('images/logo-blu.png'),
+        'logo' => asset('images/logo-header.png'),
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => 'Jl. Jenderal Sudirman No. 1, Kel. Kalijaga, Kec. Harjamukti',
@@ -118,8 +118,8 @@
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <!-- Favicon & PWA Manifest -->
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-blu.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo-blu.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-header.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-header.png') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     <meta name="theme-color" content="#0c2d6b">
     <meta name="mobile-web-app-capable" content="yes">

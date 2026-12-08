@@ -36,11 +36,10 @@
          :class="(transparent && !scrolled) ? 'h-20 md:h-24 py-4' : 'h-16 md:h-20 py-2'">
 
         <a href="{{ route('home') }}" class="group flex min-w-0 shrink-0 items-center py-2">
-            <img src="{{ asset('images/logo-as.png') }}" alt="Bandara Cakrabhuwana"
+            <img src="{{ asset('images/logo-header.png') }}" alt="Bandara Cakrabhuwana"
                     width="176" height="44"
                     class="h-10 w-auto max-w-[11rem] object-contain transition-transform duration-300 group-hover:scale-[1.02] md:h-11 md:max-w-[13rem]"
-                    :class="(transparent && !scrolled) ? 'brightness-0 invert drop-shadow-md' : 'drop-shadow-md'"
-                    onerror="this.onerror=null;this.src='{{ asset('images/logo-header.png') }}'">
+                    :class="(transparent && !scrolled) ? 'brightness-0 invert drop-shadow-md' : 'drop-shadow-md'">
         </a>
 
         <!-- Desktop nav -->

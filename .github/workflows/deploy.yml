@@ -46,9 +46,10 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
         run: |
+          : "${SSH_HOST:?SSH_HOST secret is required}"
           : "${SSH_USERNAME:?SSH_USERNAME secret is required}"
           : "${SSH_KEY:?SSH_KEY secret is required}"
-          TARGET_HOST=$(echo "${SSH_HOST:-colorado.iixcp.rumahweb.net}" | sed -e 's|^https://||' -e 's|^http://||' -e 's|/.*$||')
+          TARGET_HOST=$(echo "${SSH_HOST}" | sed -e 's|^https://||' -e 's|^http://||' -e 's|/.*$||')
           echo "TARGET_HOST=${TARGET_HOST}" >> $GITHUB_ENV
 
           mkdir -p ~/.ssh
