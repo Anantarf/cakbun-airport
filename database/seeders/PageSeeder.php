@@ -140,7 +140,7 @@ class PageSeeder extends Seeder
         ];
 
         foreach ($pages as $data) {
-            Page::updateOrCreate(
+            Page::firstOrCreate(
                 ['slug' => $data['slug']],
                 [
                     'title' => $data['title'],

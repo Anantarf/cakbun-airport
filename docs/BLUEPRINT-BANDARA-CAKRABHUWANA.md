@@ -2,7 +2,7 @@
 
 Dokumen ini adalah panduan teknis, checklist kebersihan folder, dan katalog opsi upgrade/pembeda untuk membuat website **Bandar Udara Cakrabhuwana (Cirebon)** berbasis arsitektur yang sudah teruji di project **Bandara Kalimarau (BEJ)**.
 
-> **Status Dokumen:** Fase 1 Hampir Selesai (95%) — Kerangka publik, rebranding, Panel Admin Custom (`4A` Tahap 1–3), Auto WebP (`5B`), BMKG Weather, dan Polish Unslop sudah selesai & di-push ke `main`. Tersisa pembersihan foto lama di `storage/app/public/facilities/` dan penyesuaian sisa test suite lama.
+> **Status Dokumen:** Fase 1 Selesai 100% — Kerangka publik, rebranding, Panel Admin Custom (`4A` Tahap 1–3), Auto WebP (`5B`), BMKG Weather, Polish Unslop, pembersihan aset/seeder lama, dan seluruh 88 test (`php artisan test`) lulus hijau. Siap masuk Fase 2 saat aset resmi & pilihan pembeda siap.
 
 ---
 
@@ -121,7 +121,7 @@ Agar folder `cakbun` bersih dari residu kerjaan Kalimarau:
 - [x] Migrasi patch data khusus Kalimarau (`fix_struktur_organisasi`, `remove_dewan_pengawas`, `clean_struktur_organisasi`)
 - [x] Folder & paket **Filament** (`app/Filament/`, `app/Providers/Filament/`, `filament/*`, `AdminPanelProvider`, `FilamentUser`, `FileUpload::configureUsing`)
 - [x] Dokumen arsip lama di `docs/archive/`
-- [ ] **Sisa bersih-bersih:** hapus foto fasilitas lama Kalimarau di `storage/app/public/facilities/` yang sempat ikut ter-copy saat cloning awal
+- [x] Foto fasilitas lama Kalimarau di `storage/app/public/facilities/` sudah dihapus
 
 ---
 
@@ -169,8 +169,8 @@ Daftar file di project ini yang saat ini masih mengandung referensi *hardcode* K
 
 ### E. Seeder, Aset & Pengujian (Sisa Tugas Fase 1 & Fase 2)
 - [x] `RoleSeeder`, `PageSeeder` (20 halaman termasuk PPID), `DatabaseSeeder`, dan `AdminPanelSmokeTest` (7 passed, 62 assertions)
-- [ ] **Sisa Fase 1:** Bersihkan sisa seeder Kalimarau (`AwardSeeder`, `FacilitySeeder`, `PpidDocumentSeeder`, `PublicServiceLinkSeeder`) & hapus `storage/app/public/facilities/`
-- [ ] **Sisa Fase 1:** Sesuaikan sisa test suite lama (`PublicPagesSmokeTest`, `FlightScheduleVisibilityTest`, `CmsConsistencyTest`, `SeoAndRedirectTest`, dll.) agar `php artisan test` hijau 100%
+- [x] **Sisa Fase 1:** Sisa seeder Kalimarau (`AwardSeeder`, `FacilitySeeder`, `PpidDocumentSeeder`, `PublicServiceLinkSeeder`), data maskapai Kalimarau di migrasi `create_airlines_table`, dan `storage/app/public/facilities/` sudah dibersihkan
+- [x] **Sisa Fase 1:** Seluruh test suite (`php artisan test`) sudah disesuaikan dan lulus 100% (88 passed, 0 failed)
 - [ ] **Fase 2:** Ganti aset placeholder di `public/images/` (logo resmi, foto hero, foto Kepala Bandara, struktur organisasi) & `public/documents/` (PDF standar pelayanan & tarif) dengan berkas resmi Bandara Cakrabhuwana
 
 ---

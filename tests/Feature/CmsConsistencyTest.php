@@ -62,6 +62,6 @@ class CmsConsistencyTest extends TestCase
         ]);
 
         $this->assertSame('admin.konten.baru', $user->username);
-        $this->assertSame('admin.konten.baru@kalimarau.local', $user->email);
+        $this->assertSame('admin.konten.baru@cakrabhuwana.local', $user->email);
     }
 }

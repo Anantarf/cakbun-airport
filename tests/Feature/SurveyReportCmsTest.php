@@ -78,12 +78,12 @@ class SurveyReportCmsTest extends TestCase
         $response->assertSee('https://drive.google.com/file/d/abcxyz999/view');
     }
 
-    public function test_admin_can_access_survey_reports_in_filament(): void
+    public function test_admin_can_access_survey_reports_in_admin_panel(): void
     {
         $admin = User::factory()->create(['is_active' => true]);
         $admin->syncRoles(['super_admin']);
 
-        $response = $this->actingAs($admin)->get('/admin/survey-reports');
+        $response = $this->actingAs($admin)->get('/admin/surveys');
         $response->assertStatus(200);
     }
 }

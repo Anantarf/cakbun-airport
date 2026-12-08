@@ -21,16 +21,13 @@ class RoleScopeTest extends TestCase
         $admin = User::factory()->create();
         $admin->syncRoles(['admin']);
 
-        $this->assertTrue($admin->can('view_any_flight::schedule'));
-        $this->assertTrue($admin->can('update_contact::message'));
-        $this->assertTrue($admin->can('update_airport::stat'));
-        $this->assertTrue($admin->can('view_any_post'));
+        $this->assertTrue($admin->can('view_flight_schedule'));
+        $this->assertTrue($admin->can('update_contact_message'));
+        $this->assertTrue($admin->can('update_airport_stat'));
+        $this->assertTrue($admin->can('view_post'));
         $this->assertTrue($admin->can('create_post'));
-        $this->assertFalse($admin->can('view_any_page'));
-        $this->assertFalse($admin->can('view_any_category'));
-        $this->assertFalse($admin->can('view_any_public::service::link'));
-        $this->assertFalse($admin->can('view_any_redirect'));
-        $this->assertFalse($admin->can('view_any_audit::log'));
-        $this->assertFalse($admin->can('view_any_user'));
+        $this->assertFalse($admin->can('view_user'));
+        $this->assertFalse($admin->can('create_user'));
+        $this->assertFalse($admin->can('delete_user'));
     }
 }

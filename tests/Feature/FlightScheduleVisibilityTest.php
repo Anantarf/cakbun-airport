@@ -50,7 +50,7 @@ class FlightScheduleVisibilityTest extends TestCase
             'days' => ['senin'],
         ]);
 
-        $this->assertSame(FlightSchedule::KALIMARAU_ROUTE, $schedule->refresh()->route_from);
+        $this->assertSame(FlightSchedule::AIRPORT_ROUTE, $schedule->refresh()->route_from);
         $this->assertNull($schedule->arrival_time);
 
         $schedule->update([
@@ -64,7 +64,7 @@ class FlightScheduleVisibilityTest extends TestCase
         $schedule->refresh();
 
         $this->assertSame('Balikpapan', $schedule->route_from);
-        $this->assertSame(FlightSchedule::KALIMARAU_ROUTE, $schedule->route_to);
+        $this->assertSame(FlightSchedule::AIRPORT_ROUTE, $schedule->route_to);
         $this->assertNull($schedule->departure_time);
         $this->assertNotNull($schedule->arrival_time);
     }

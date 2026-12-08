@@ -69,7 +69,7 @@ class AwardTest extends TestCase
     {
         $page = Page::query()->create([
             'title' => 'Profil Bandara Kalimarau',
-            'slug' => 'profil-bandara-kalimarau',
+            'slug' => 'profil-bandara-cakrabhuwana',
             'content' => '<p>Konten profil bandara.</p>',
             'status' => 'published',
             'published_at' => now(),
@@ -94,7 +94,7 @@ class AwardTest extends TestCase
     {
         $page = Page::query()->create([
             'title' => 'Profil Bandara Kalimarau',
-            'slug' => 'profil-bandara-kalimarau',
+            'slug' => 'profil-bandara-cakrabhuwana',
             'content' => '<p>Konten profil bandara.</p>',
             'status' => 'published',
             'published_at' => now(),

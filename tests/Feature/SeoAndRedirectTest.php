@@ -44,7 +44,7 @@ class SeoAndRedirectTest extends TestCase
         $this->assertSame($post->title, end($breadcrumbBlock['itemListElement'])['name']);
 
         $response->assertOk()
-            ->assertSee('<title>Judul SEO Berita Uji - Bandara Kalimarau</title>', false)
+            ->assertSee('<title>Judul SEO Berita Uji - Bandara Cakrabhuwana</title>', false)
             ->assertSee('<link rel="canonical" href="'.route('posts.show', $post->slug).'">', false)
             ->assertSee('<meta property="og:type" content="article">', false)
             ->assertSee('<meta property="og:description" content="Deskripsi SEO berita uji.">', false);

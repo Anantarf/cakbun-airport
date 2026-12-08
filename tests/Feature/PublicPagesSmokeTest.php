@@ -19,8 +19,8 @@ class PublicPagesSmokeTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Patah Atabri, S.Si.T., M.M.')
-            ->assertSee('Batik Air');
+            ->assertSee('Yudhy Anggara R.B.P., S.E., M.A.')
+            ->assertSee('Angkasa Aviation Academy');
     }
 
     public function test_posts_index_loads_with_no_posts(): void

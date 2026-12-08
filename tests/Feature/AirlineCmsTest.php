@@ -39,9 +39,6 @@ class AirlineCmsTest extends TestCase
         $this->actingAs($admin)->get('/admin/airlines')->assertOk();
         $this->actingAs($admin)->get('/admin/airlines/create')->assertOk();
         $this->actingAs($admin)->get("/admin/airlines/{$airline->id}/edit")->assertOk();
-
-        $batikAir = Airline::where('slug', 'batik-air')->first();
-        $this->actingAs($admin)->get("/admin/airlines/{$batikAir->id}/edit")->assertOk();
     }
 
     public function test_operator_admin_can_access_airlines(): void
@@ -104,7 +101,7 @@ class AirlineCmsTest extends TestCase
         FlightSchedule::query()->create([
             'airline' => 'Nusantara Air',
             'route_from' => 'Balikpapan',
-            'route_to' => FlightSchedule::KALIMARAU_ROUTE,
+            'route_to' => FlightSchedule::AIRPORT_ROUTE,
             'flight_number' => 'NA 101',
             'arrival_time' => '11:00',
             'type' => 'kedatangan',
