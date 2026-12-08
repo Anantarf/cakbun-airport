@@ -2,7 +2,7 @@
 
 Dokumen ini adalah panduan teknis, checklist kebersihan folder, dan katalog opsi upgrade/pembeda untuk membuat website **Bandar Udara Cakrabhuwana (Cirebon)** berbasis arsitektur yang sudah teruji di project **Bandara Kalimarau (BEJ)**.
 
-> **Status Dokumen:** Siap Eksekusi — seluruh keputusan Fase 1 sudah dikunci.
+> **Status Dokumen:** Fase 1 Hampir Selesai (95%) — Kerangka publik, rebranding, Panel Admin Custom (`4A` Tahap 1–3), Auto WebP (`5B`), BMKG Weather, dan Polish Unslop sudah selesai & di-push ke `main`. Tersisa pembersihan foto lama di `storage/app/public/facilities/` dan penyesuaian sisa test suite lama.
 
 ---
 
@@ -50,8 +50,8 @@ Tahap pertama adalah membuat kerangka kosong dengan struktur menu yang sama pers
 - Teks identitas memakai nama, kode `CBN`/`WICD`, koordinat ARP, dan domain `bandara-cakrabhuwana.com`.
 - Gambar diganti placeholder abu-abu netral, bukan foto Kalimarau.
 - Palet sementara memakai Navy + Gold yang sekarang. Warna Cirebon menyusul setelah Kategori 1 dipilih.
-- Admin (Opsi 4A): login + dashboard kosong + CRUD dasar untuk Berita, Halaman, dan Jadwal Penerbangan. Modul lain menyusul.
-- Seeder hanya membuat halaman kosong sesuai menu + 1 akun superadmin.
+- Admin (Opsi 4A): **Tahap 1, 2, dan 3 (seluruh 14 modul)** sudah selesai dibangun dengan Blade + Tailwind CSS v4 + Alpine.js + Auto WebP (`5B`).
+- Seeder: membuat 20 halaman kosong (9 navbar utama + halaman `ppid` + 11 sub-halaman PPID) + 1 akun `super_admin`.
 
 ### Data Resmi Bandara (Sudah Terkumpul vs Belum)
 - [x] Nomenklatur resmi unit: **Kantor UPBU Kelas III Cakrabhuwana**
@@ -69,7 +69,7 @@ Tahap pertama adalah membuat kerangka kosong dengan struktur menu yang sama pers
 
 | Item | Nilai Baseline (Kalimarau) | Target Baru (Cakrabhuwana) |
 |---|---|---|
-| **Nama Folder / Repo** | `kalimarau` | `cakbun` (`C:\Users\Ananta Raihan\Kuliah\cakbun`) |
+| **Nama Folder / Repo** | `kalimarau` | `cakbun` (`C:\Users\Ananta Raihan\Kuliah\cakbun`) — Repo: `https://github.com/Anantarf/cakbun-airport.git` |
 | **Nama Resmi** | Bandar Udara Kalimarau | Bandar Udara Cakrabhuwana |
 | **Unit Kerja** | BLU Kantor UPBU Kelas I Kalimarau | Kantor UPBU Kelas III Cakrabhuwana |
 | **Kode IATA / ICAO** | `BEJ` / `WAQT` | `CBN` / `WICD` |
@@ -87,8 +87,9 @@ Tahap pertama adalah membuat kerangka kosong dengan struktur menu yang sama pers
 | **Admin Panel (4A)** | Custom Laravel Blade + Tailwind CSS v4 + Alpine.js | Tanpa Filament; kontrol penuh & ringan |
 | **Auth & Hak Akses** | Laravel Auth (custom/Breeze) + `spatie/laravel-permission` `^6.25` | Manajemen role & permission untuk admin |
 | **Frontend & Styling** | Tailwind CSS `^4.3` (`@tailwindcss/vite`, `@tailwindcss/typography`), Alpine.js `^3.15` (`@alpinejs/collapse`), Vite `^5.0` | Desain mengikuti Golden Standard Kalimarau |
-| **Rich-Text Editor** | Tiptap JS / Quill *(pilih saat Tahap 1)* | Untuk editor Berita & Halaman di admin custom |
-| **Auto WebP & Media (5B)** | PHP GD / `intervention/image` (backend) + `sharp` (script `optimize:images`) | Otomatis konversi ke WebP saat upload di admin |
+| **Rich-Text Editor** | Custom Alpine.js Rich Editor (`components/admin/rich-editor.blade.php`) | Mode visual + mode HTML, ringan & tanpa dependensi eksternal |
+| **Auto WebP & Media (5B)** | PHP GD murni (`App\Services\AdminImageUploader`) + `sharp` (`optimize:images`) | Otomatis konversi JPG/PNG/WebP ke `.webp` (maks `1600x1200`) saat upload di admin |
+| **Widget Cuaca** | API Resmi BMKG (`adm4=32.74.03.1001`, Kalijaga) + fallback Open-Meteo | Endpoint `/weather` (`WeatherController`, cache 15 menit) |
 | **PDF Viewer** | `pdfjs-dist` `^4.10` | Untuk pratinjau dokumen PPID, tarif, dan standar pelayanan |
 | **Monitoring & Backup** | `sentry/sentry-laravel` `^4.27`, `spatie/laravel-backup` `^9.3` | Opsional aktif via `.env` |
 | **Testing & Kualitas Kode** | PHPUnit `^10.5`, Laravel Pint `^1.13` | Smoke test halaman publik, admin, SEO, dan redirect |
@@ -109,28 +110,18 @@ Saat menyalin project dari `kalimarau` ke folder baru `cakbun` (`C:\Users\Ananta
 - `tests/` — Feature tests (`PublicPagesSmokeTest`, `AdminPanelSmokeTest`, `SeoAndRedirectTest`, dll.)
 - `.github/workflows/deploy.yml`, `.agents/AGENTS.md`, `AGENTS.md`, `composer.json`, `package.json`, `vite.config.js`, `.env.example`, `phpunit.xml`
 
-### B. Folder & File yang JANGAN Ikut Disalin (Bersihkan di Folder Baru)
+### B. Folder & File yang JANGAN Ikut Disalin (Status Pembersihan)
 Agar folder `cakbun` bersih dari residu kerjaan Kalimarau:
-- [ ] `.git/` — inisialisasi ulang dengan `git init` untuk repo baru
-- [ ] `node_modules/` & `vendor/` — install ulang via `composer install` & `npm install`
-- [ ] File/folder mentah & sementara: `.tmp/`, `deploy-artifacts/`, `graphify-out/`, `output/`, `storage.zip`, `.playwright-cli/`, `anti-slop/`
-- [ ] Folder aset mentah Kalimarau di root: `fasilitas/`, `hero/`, `logo maskapai/`, `PPID/`
-- [ ] Database lokal & cache: `database/database.sqlite`, `database/audit_visual.sqlite`, `.phpunit.result.cache`, `_ide_helper.php`, `_ide_helper_models.php`, `storage/logs/*`
-- [ ] Command & Service impor legacy Kalimarau (hapus jika tidak migrasi dari WordPress/web lama Kalimarau):
-  - `app/Console/Commands/LegacyImportPages.php`
-  - `app/Console/Commands/LegacyImportPosts.php`
-  - `app/Services/LegacyContentCleaner.php`
-  - `app/Services/LegacyMediaImporter.php`
-- [ ] Migrasi patch data khusus Kalimarau (audit sebelum `migrate:fresh` agar tidak menyisipkan teks Kalimarau):
-  - `database/migrations/2026_07_29_181909_fix_struktur_organisasi_page_content.php`
-  - `database/migrations/2026_08_21_000000_remove_dewan_pengawas_from_pages.php`
-  - `database/migrations/2026_08_22_000001_clean_struktur_organisasi_content.php`
-- [ ] Folder & paket **Filament** (karena project Cakrabhuwana tidak memakai Filament):
-  - Hapus folder `app/Filament/`, `app/Providers/Filament/`, `public/css/filament/`, `public/js/filament/`, `public/css/awcodes/`, `public/js/awcodes/`, `config/filament-shield.php`
-  - Hapus dari `composer.json`: `filament/filament`, `bezhansalleh/filament-shield`, `awcodes/filament-tiptap-editor` (dan hapus baris `@php artisan filament:upgrade` di `scripts.post-autoload-dump`)
-  - Hapus registrasi `AdminPanelProvider` di `bootstrap/providers.php`
-  - Pertahankan `spatie/laravel-permission` untuk manajemen role & hak akses admin custom
-- [ ] Dokumen arsip lama di `docs/archive/` (cukup pertahankan `docs/ALUR ADMIN.md`, `docs/GO-LIVE.md`, `docs/SECURITY.md`, dan `docs/PRODUCT.md` lalu sesuaikan namanya)
+- [x] `.git/` — sudah diinisialisasi ulang & dihubungkan ke `https://github.com/Anantarf/cakbun-airport.git`
+- [x] `node_modules/` & `vendor/` — sudah di-install ulang via `composer install` & `npm install`
+- [x] File/folder mentah & sementara: `.tmp/`, `deploy-artifacts/`, `graphify-out/`, `output/`, `storage.zip`, `.playwright-cli/`, `anti-slop/`
+- [x] Folder aset mentah Kalimarau di root: `fasilitas/`, `hero/`, `logo maskapai/`, `PPID/`
+- [x] Database lokal & cache: `database/database.sqlite` (baru), `database/audit_visual.sqlite`, `.phpunit.result.cache`, `_ide_helper.php`, `_ide_helper_models.php`, `storage/logs/*`
+- [x] Command & Service impor legacy Kalimarau (`LegacyImportPages`, `LegacyImportPosts`, `LegacyContentCleaner`, `LegacyMediaImporter`)
+- [x] Migrasi patch data khusus Kalimarau (`fix_struktur_organisasi`, `remove_dewan_pengawas`, `clean_struktur_organisasi`)
+- [x] Folder & paket **Filament** (`app/Filament/`, `app/Providers/Filament/`, `filament/*`, `AdminPanelProvider`, `FilamentUser`, `FileUpload::configureUsing`)
+- [x] Dokumen arsip lama di `docs/archive/`
+- [ ] **Sisa bersih-bersih:** hapus foto fasilitas lama Kalimarau di `storage/app/public/facilities/` yang sempat ikut ter-copy saat cloning awal
 
 ---
 
@@ -150,40 +141,37 @@ Mengacu pada standar visual project ini (`.agents/AGENTS.md`) agar kualitas teta
 Daftar file di project ini yang saat ini masih mengandung referensi *hardcode* Kalimarau / Berau / BEJ / WAQT / SIMADU dan wajib disesuaikan:
 
 ### A. Konfigurasi, Environment & Deploy
-- [ ] `composer.json` — ubah `name` (`cakrabhuwana/website`), `description`, dan `keywords`
-- [ ] `.env.example` & `.env` — `APP_NAME`, `APP_URL`, `DB_DATABASE`, `SEED_ADMIN_EMAIL`, `APP_TIMEZONE` (`Asia/Jakarta` untuk WIB, berbeda dari Berau yang WITA)
-- [ ] `config/home.php` — foto hero, nama/jabatan/teks sambutan Kepala Bandara, dan daftar maskapai/rute fallback
-- [ ] `config/database.php` — cek nama default database
-- [ ] `.github/workflows/deploy.yml` — ubah default `REMOTE_TARGET` (`/home/${SSH_USERNAME}/cakbun`), `SSH_HOST`, dan pastikan GitHub Secrets baru sudah disiapkan
-- [ ] `public/manifest.json` & `public/robots.txt` — nama aplikasi, warna tema, dan URL sitemap
+- [x] `composer.json` — sudah diubah ke `cakrabhuwana/website` & paket Filament dihapus
+- [x] `.env.example` & `.env` — `APP_NAME`, `APP_URL`, `DB_DATABASE`, `SEED_ADMIN_EMAIL`, `APP_TIMEZONE=Asia/Jakarta`
+- [x] `config/home.php` — sambutan Yudhy Anggara R.B.P., S.E., M.A. & mitra operasional CBN
+- [x] `config/database.php` — sudah diperbarui
+- [x] `.github/workflows/deploy.yml` — `REMOTE_TARGET` ke `/cakbun` & fallback `SSH_HOST` sudah dibersihkan
+- [x] `public/manifest.json` & `public/robots.txt` — sudah disesuaikan ke `bandara-cakrabhuwana.com`
 
 ### B. SEO, Metadata, Cuaca & Layout Publik
-- [ ] `resources/views/components/layouts/public.blade.php` — default title/description, `geo.region` (`ID-JB`), `geo.placename` (`Kota Cirebon`), `geo.position`, serta 3 blok JSON-LD (`WebSite`, `Airport` dengan IATA `CBN` & ICAO `WICD`, dan `GovernmentOrganization`)
-- [ ] `resources/js/weather.js` — ubah koordinat Open-Meteo dari Kalimarau ke koordinat ARP Bandara Cakrabhuwana (`latitude=-6.756583&longitude=108.539964`)
-- [ ] `resources/views/home.blade.php` — title, meta description, preload hero
-- [ ] `resources/views/components/public/header.blade.php` & `footer.blade.php` — logo, alamat, jam operasional, link media sosial, copyright
-- [ ] `resources/views/components/public/floating-contact.blade.php` — nomor WhatsApp / telepon / kanal pengaduan
+- [x] `resources/views/components/layouts/public.blade.php` — `geo.region=ID-JB`, ARP `-6.756583, 108.539964`, 3 blok JSON-LD (`CBN`/`WICD`)
+- [x] `app/Http/Controllers/WeatherController.php` & `resources/js/weather.js` — endpoint `/weather` memakai **API Publik BMKG (`adm4=32.74.03.1001`, Kalijaga Cirebon)** cache 15 menit + fallback Open-Meteo
+- [x] `resources/views/home.blade.php` — title, meta description, preload hero
+- [x] `resources/views/components/public/header.blade.php` & `footer.blade.php` — alamat Jl. Jenderal Sudirman No. 1 Cirebon 45144, telp `(0231) 484085`, link PPID Kemenhub & IG resmi
+- [x] `resources/views/components/public/floating-contact.blade.php` — Telepon Kantor `(0231) 484085` & jam layanan `08.00–16.00 WIB`
 
 ### C. Halaman, Partial & Fitur Spesifik Bandara
-- [ ] `resources/views/components/home/hero.blade.php`, `faq.blade.php`, `partners.blade.php`, `latest-news.blade.php`
-- [ ] `resources/views/flights/index.blade.php` & `app/Models/FlightSchedule.php` — ganti kode default `BEJ` ke `CBN` dan opsi rute/maskapai
-- [ ] `resources/views/contact/index.blade.php`, `resources/views/faq.blade.php`, `resources/views/errors/404.blade.php`
-- [ ] `resources/views/pages/ppid.blade.php`, `resources/views/pages/show.blade.php`, `resources/views/posts/index.blade.php`, `resources/views/posts/show.blade.php`, `resources/views/search/results.blade.php`
-- [ ] Audit `resources/views/pages/partials/`:
-  - `simadu.blade.php` — **Keputusan Fase 1:** tetap dipertahankan sementara sebagai placeholder (konten diganti placeholder Cakrabhuwana)
-  - `profil-bandara-extras.blade.php`, `tarif-kebandarudaraan.blade.php`, `pengajuan-pas-bandara.blade.php`, `standar-pelayanan.blade.php`, `maklumat-standar-biaya.blade.php`, `survey-kepuasan.blade.php`, `hasil-dan-tindak-lanjut.blade.php`, `sp4n-lapor.blade.php`
-- [ ] `resources/views/components/page-structure-image.blade.php` & `carousel.blade.php`
+- [x] `resources/views/components/home/hero.blade.php` (judul fluid `clamp(...)` + sosmed resmi), `faq.blade.php`, `partners.blade.php`, `latest-news.blade.php`
+- [x] `resources/views/flights/index.blade.php` (`WIB`) & `app/Models/FlightSchedule.php` (`AIRPORT_ROUTE`)
+- [x] `resources/views/contact/index.blade.php`, `resources/views/faq.blade.php`, `resources/views/errors/404.blade.php`
+- [x] `resources/views/pages/ppid.blade.php`, `resources/views/pages/show.blade.php`, `resources/views/posts/index.blade.php`, `resources/views/posts/show.blade.php`, `resources/views/search/results.blade.php`
+- [x] `resources/views/pages/partials/simadu.blade.php` — dipertahankan sebagai placeholder sesuai keputusan Fase 1
 
-### D. Panel Admin Custom (Pengganti Filament)
-- [ ] Siapkan autentikasi admin (misal `laravel/breeze` atau auth controller custom) + middleware role via `spatie/laravel-permission`
-- [ ] Bangun halaman CRUD untuk modul inti yang dipakai dari Kalimarau: Berita (`Post`), Halaman (`Page`), Jadwal Penerbangan (`FlightSchedule`), Maskapai (`Airline`), Fasilitas (`Facility`), Dokumen PPID (`PpidDocument`), Pengumuman (`Announcement`), Pesan Kontak (`ContactMessage`), Penghargaan (`Award`), Laporan Survei (`SurveyReport`), Statistik (`AirportStat`), Media (`Media`), Redirect (`Redirect`), dan Pengguna (`User`)
-- [ ] Pasang rich-text editor ringan untuk Berita & Halaman (misal **Tiptap JS**, **Quill**, atau **TinyMCE** — tanpa ketergantungan plugin Filament)
+### D. Panel Admin Custom (Pengganti Filament — Opsi 4A)
+- [x] Autentikasi admin (`AuthController`, `EnsureAdminAccess`) + `spatie/laravel-permission`
+- [x] Seluruh CRUD 14 modul (Tahap 1: Post, Page, FlightSchedule; Tahap 2: Facility, Airline, Announcement, Award, AirportStat; Tahap 3: PpidDocument, ContactMessage, SurveyReport, Media, Redirect, User & Role)
+- [x] Rich-text editor ringan (`components/admin/rich-editor.blade.php`, visual + HTML) & Auto WebP (`AdminImageUploader`)
 
-### E. Seeder, Aset & Pengujian
-- [ ] `database/seeders/` — perbarui `PageSeeder`, `FacilitySeeder`, `AwardSeeder`, `PpidDocumentSeeder`, `PublicServiceLinkSeeder`, `SurveyReportSeeder`, `DatabaseSeeder`
-- [ ] `public/images/` — ganti seluruh gambar Kalimarau (logo header/BLU/PPID, hero, kepala bandara, struktur organisasi, infografis PPID, QR survei, logo maskapai yang relevan)
-- [ ] `public/documents/` — ganti PDF standar pelayanan & tarif kebandarudaraan
-- [ ] `tests/Feature/` — update ekspektasi teks/slug di `PublicPagesSmokeTest`, `FlightScheduleVisibilityTest`, `CmsConsistencyTest`, `SeoAndRedirectTest`, `AwardTest`, `PpidSeederIntegrityTest`, serta **tulis ulang** `AdminPanelSmokeTest` untuk panel admin custom (`4A`)
+### E. Seeder, Aset & Pengujian (Sisa Tugas Fase 1 & Fase 2)
+- [x] `RoleSeeder`, `PageSeeder` (20 halaman termasuk PPID), `DatabaseSeeder`, dan `AdminPanelSmokeTest` (7 passed, 62 assertions)
+- [ ] **Sisa Fase 1:** Bersihkan sisa seeder Kalimarau (`AwardSeeder`, `FacilitySeeder`, `PpidDocumentSeeder`, `PublicServiceLinkSeeder`) & hapus `storage/app/public/facilities/`
+- [ ] **Sisa Fase 1:** Sesuaikan sisa test suite lama (`PublicPagesSmokeTest`, `FlightScheduleVisibilityTest`, `CmsConsistencyTest`, `SeoAndRedirectTest`, dll.) agar `php artisan test` hijau 100%
+- [ ] **Fase 2:** Ganti aset placeholder di `public/images/` (logo resmi, foto hero, foto Kepala Bandara, struktur organisasi) & `public/documents/` (PDF standar pelayanan & tarif) dengan berkas resmi Bandara Cakrabhuwana
 
 ---
 
