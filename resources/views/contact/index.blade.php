@@ -233,21 +233,21 @@
                     </div>
 
                     <!-- Akses Menuju Bandara -->
-                    <div class="mt-6 bg-white p-6 rounded-xl shadow-sm border border-border-soft">
-                        <h2 class="text-lg font-extrabold text-navy-dark mb-1">Akses Menuju Bandara</h2>
-                        <p class="text-xs text-text-muted mb-4">Jalur akses darat menuju kawasan Bandar Udara Cakrabhuwana di Kel. Kalijaga, Kec. Harjamukti, Kota Cirebon.</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
-                                <div class="font-bold text-navy-dark mb-1">Akses Jalan Tol</div>
-                                <p class="text-xs text-text-muted leading-relaxed">Melalui Ruas Tol Palikanci / Cipali via Gerbang Tol Ciperna menuju arah Kota Cirebon.</p>
+                    <div class="mt-6 bg-white p-6 md:p-8 rounded-xl shadow-sm border border-border-soft">
+                        <h2 class="card-title mb-1.5">Akses Menuju Bandara</h2>
+                        <p class="text-sm text-text-muted mb-5">Jalur akses darat menuju kawasan Bandar Udara Cakrabhuwana di Kel. Kalijaga, Kec. Harjamukti, Kota Cirebon.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="rounded-xl bg-surface p-4 border border-border-soft">
+                                <div class="text-sm font-bold text-navy-dark mb-1.5">Akses Jalan Tol</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Tol Palikanci / Cipali melalui Gerbang Tol Ciperna arah Kota Cirebon.</p>
                             </div>
-                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
-                                <div class="font-bold text-navy-dark mb-1">Stasiun Kereta Api</div>
-                                <p class="text-xs text-text-muted leading-relaxed">Terhubung dari Stasiun Cirebon (Kejaksan) dan Stasiun Cirebon Prujakan melalui jaringan jalan kota.</p>
+                            <div class="rounded-xl bg-surface p-4 border border-border-soft">
+                                <div class="text-sm font-bold text-navy-dark mb-1.5">Stasiun Kereta Api</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Terhubung dari Stasiun Cirebon (Kejaksan) dan Stasiun Prujakan.</p>
                             </div>
-                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
-                                <div class="font-bold text-navy-dark mb-1">Koridor Kota Cirebon</div>
-                                <p class="text-xs text-text-muted leading-relaxed">Akses langsung di koridor Jl. Jenderal Sudirman, Kecamatan Harjamukti, Kota Cirebon.</p>
+                            <div class="rounded-xl bg-surface p-4 border border-border-soft">
+                                <div class="text-sm font-bold text-navy-dark mb-1.5">Koridor Kota Cirebon</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Akses langsung di koridor Jl. Jenderal Sudirman, Harjamukti.</p>
                             </div>
                         </div>
                     </div>
