@@ -20,7 +20,7 @@
                 <table class="w-full text-left text-sm">
                     <thead class="text-xs text-text-muted border-b border-border-soft">
                         <tr>
-                            <th class="py-3 pr-4 font-semibold">Pengirim</th>
+                            <th class="py-3 pr-4 font-semibold">Tiket & Pengirim</th>
                             <th class="py-3 px-4 font-semibold">Subjek</th>
                             <th class="py-3 px-4 font-semibold">Status</th>
                             <th class="py-3 px-4 font-semibold">Tanggal</th>
@@ -31,6 +31,9 @@
                         @foreach ($messages as $msg)
                             <tr>
                                 <td class="py-3.5 pr-4">
+                                    @if ($msg->ticket_code)
+                                        <div class="text-[11px] font-mono font-bold text-navy">{{ $msg->ticket_code }}</div>
+                                    @endif
                                     <div class="font-bold text-text-main">{{ $msg->name }}</div>
                                     <div class="text-xs text-text-muted">{{ $msg->email }}</div>
                                 </td>

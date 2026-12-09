@@ -3,6 +3,9 @@
         <div class="surface-card p-6 space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-border-soft pb-4">
                 <div>
+                    @if ($message->ticket_code)
+                        <span class="inline-block rounded-md bg-surface border border-border-soft px-2 py-0.5 text-xs font-mono font-bold text-navy mb-1.5">{{ $message->ticket_code }}</span>
+                    @endif
                     <h2 class="text-lg font-extrabold text-navy-dark">{{ $message->subject }}</h2>
                     <p class="text-xs text-text-muted mt-1">
                         Dari <strong class="text-text-main">{{ $message->name }}</strong> ({{ $message->email }})

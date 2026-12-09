@@ -225,7 +225,7 @@ Bagian ini berisi rekomendasi pembeda dari website Kalimarau agar Bandara Cakrab
   - **Isi:** Halaman/section khusus berisi panduan menuju bandara (jarak & estimasi waktu dari Stasiun Kejaksan/Prujakan, Tol Cipali/Palikanci, layanan taksi/shuttle/parkir) + kartu singkat destinasi ikonik Cirebon (Keraton Kasepuhan, Batik Trusmi, Kuliner Empal Gentong).
   - **Cocok untuk:** Bandara yang juga mendukung pariwisata & mobilitas regional Jawa Barat/Ciayumajakuning.
 
-- [ ] **Opsi 3B — Papan Jadwal Penerbangan Interaktif (Live-Filter FIDS) & Info Penerbangan Latih/Charter**
+- [ ] **Opsi 3B — Papan Jadwal Penerbangan Interaktif (Live-Filter FIDS) & Info Penerbangan Latih/Charter** *(Noted — siap dikerjakan di tahap berikutnya: tambah blok 3 kartu Layanan Aviasi Umum / Sekolah Penerbang / Charter di bawah tabel `/jadwal-penerbangan` + ringkasan di beranda)*
   - **Isi:** Upgrade halaman `/jadwal-penerbangan` menjadi tampilan ala papan FIDS bandara (tab *Keberangkatan / Kedatangan*, filter cepat maskapai/tujuan/status tanpa reload halaman via Alpine.js, dan badge status real-time). Jika Cakrabhuwana juga banyak melayani penerbangan charter/sekolah penerbangan (*flight school*), bisa ditambah tab informasi layanan **Aviasi Umum / Charter / Slot Time**.
   - **Cocok untuk:** Menonjolkan operasional spesifik Bandara Cakrabhuwana yang unik (komersial + *general aviation* / sekolah penerbang).
 
@@ -233,7 +233,7 @@ Bagian ini berisi rekomendasi pembeda dari website Kalimarau agar Bandara Cakrab
   - **Isi:** Toggle bahasa **Indonesia / Inggris** pada navigasi, label UI, dan halaman utama + *Interactive Passenger Journey* (stepper visual: *Persiapan -> Check-in -> Pemeriksaan Keamanan -> Boarding* beserta aturan barang bawaan/bagasi).
   - **Cocok untuk:** Meningkatkan standar pelayanan publik & kesiapan wisatawan mancanegara.
 
-- [ ] **Opsi 3D — Pusat Layanan & Aduan Terpadu (Tracking Tiket Ringan)**
+- [x] **Opsi 3D — Pusat Layanan & Aduan Terpadu (Tracking Tiket `CBN-YYYY-XXXX`) (DIPILIH & SELESAI)**
   - **Isi:** Saat masyarakat mengirim pesan/pengaduan di halaman `/kontak`, sistem menghasilkan nomor tiket unik (misal `CBN-2026-XXXX`) sehingga pelapor bisa mengecek status tindak lanjut (Diterima / Diproses / Selesai) langsung di web.
   - **Cocok untuk:** Nilai tambah besar untuk evaluasi Zona Integritas (ZI/WBK/WBBM) & layanan publik instansi pemerintah.
 
@@ -284,7 +284,7 @@ Bagian ini berisi rekomendasi pembeda dari website Kalimarau agar Bandara Cakrab
   - **Konsep:** Pencarian di header menampilkan hasil instan (*live dropdown*) yang dikelompokkan per kategori (Berita, Halaman Layanan, Dokumen PPID, Jadwal) sebelum user menekan Enter.
   - **Dampak:** Pengunjung tidak perlu klik berkali-kali mencari formulir atau dokumen PPID.
 
-- [ ] **Opsi 6C — Mode Aksesibilitas Instansi Publik (Widget Ramah Disabilitas)**
+- [ ] **Opsi 6C — Mode Aksesibilitas Instansi Publik (Widget Ramah Disabilitas)** *(Catatan: hindari tombol floating kedua di kiri bawah agar tidak bertabrakan dengan Floating Contact di kanan bawah; jika dibutuhkan nanti, taruh di header/footer)*
   - **Konsep:** Tombol kecil di sudut halaman untuk memperbesar/memperkecil ukuran teks, mode kontras tinggi, dan garis bawah semua tautan (standar website instansi pemerintah modern).
   - **Dampak:** Mendukung kepatuhan aksesibilitas layanan publik & nilai plus saat penilaian website UPT Kemenhub.
 

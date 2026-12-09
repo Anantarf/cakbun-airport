@@ -23,6 +23,12 @@
                 <div>
                     <h3 class="font-bold text-lg mb-1">Pesan Berhasil Terkirim</h3>
                     <p>{{ session('success') }}</p>
+                    @if(session('ticket_code'))
+                        <div class="mt-3 inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-1.5 border border-success/30 text-sm font-mono font-bold text-navy-dark">
+                            <span>Nomor Tiket:</span>
+                            <span>{{ session('ticket_code') }}</span>
+                        </div>
+                    @endif
                 </div>
             </div>
             @endif
@@ -99,6 +105,44 @@
                                 alt="Jam Pelayanan Operasional Bandara Cakrabhuwana Senin–Jumat pukul 08.00–16.00 WIB"
                                 figure-class="mt-5"
                                 img-class="max-h-52 w-full object-cover rounded-lg" />
+                        @endif
+                    </div>
+
+                    <!-- Cek Status Tiket Pengaduan -->
+                    <div id="cek-tiket" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-border-soft">
+                        <h2 class="text-lg font-extrabold text-navy-dark mb-1">Cek Status Tiket</h2>
+                        <p class="text-xs text-text-muted mb-4">Masukkan nomor tiket yang Anda terima setelah mengirim pesan atau pengaduan.</p>
+
+                        <form method="GET" action="{{ route('contact.index') }}#cek-tiket" class="flex gap-2">
+                            <input
+                                type="text"
+                                name="tiket"
+                                value="{{ $ticketQuery ?? '' }}"
+                                placeholder="CBN-2026-XXXX"
+                                class="flex-1 min-w-0 rounded-lg border border-border-soft bg-surface px-3 py-2 text-sm font-mono uppercase focus:bg-white focus:border-navy focus:outline-none"
+                            >
+                            <button type="submit" class="rounded-lg bg-navy hover:bg-navy-dark text-white text-xs font-bold px-4 py-2 transition-colors cursor-pointer shrink-0">
+                                Cek
+                            </button>
+                        </form>
+
+                        @if(($ticketQuery ?? '') !== '')
+                            @if($trackedMessage)
+                                <div class="mt-4 rounded-xl border border-border-soft bg-surface p-4 space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-mono font-bold text-navy">{{ $trackedMessage->ticket_code }}</span>
+                                        <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $trackedMessage->status === 'replied' ? 'bg-success-soft text-success' : ($trackedMessage->status === 'read' ? 'bg-blue-50 text-navy' : 'bg-gold/15 text-gold-ink') }}">
+                                            {{ $trackedMessage->status_label }}
+                                        </span>
+                                    </div>
+                                    <div class="text-sm font-semibold text-text-main">{{ $trackedMessage->subject }}</div>
+                                    <div class="text-xs text-text-muted">Dikirim: {{ ($trackedMessage->submitted_at ?? $trackedMessage->created_at)?->format('d M Y, H:i') }} WIB</div>
+                                </div>
+                            @else
+                                <div class="mt-4 rounded-xl border border-danger/20 bg-danger-soft px-3.5 py-2.5 text-xs text-danger">
+                                    Nomor tiket <strong class="font-mono">{{ $ticketQuery }}</strong> tidak ditemukan. Pastikan format sesuai.
+                                </div>
+                            @endif
                         @endif
                     </div>
                 </div>
@@ -185,6 +229,26 @@
                         <div class="px-3 py-2 flex items-center justify-between text-xs text-text-muted">
                             <span>Koordinat ARP: -6.756583, 108.539964</span>
                             <a href="https://maps.google.com/?q=-6.756583,108.539964" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy hover:underline">Buka di Google Maps</a>
+                        </div>
+                    </div>
+
+                    <!-- Akses Menuju Bandara -->
+                    <div class="mt-6 bg-white p-6 rounded-xl shadow-sm border border-border-soft">
+                        <h2 class="text-lg font-extrabold text-navy-dark mb-1">Akses Menuju Bandara</h2>
+                        <p class="text-xs text-text-muted mb-4">Jalur akses darat menuju kawasan Bandar Udara Cakrabhuwana di Kel. Kalijaga, Kec. Harjamukti, Kota Cirebon.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
+                                <div class="font-bold text-navy-dark mb-1">Akses Jalan Tol</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Melalui Ruas Tol Palikanci / Cipali via Gerbang Tol Ciperna menuju arah Kota Cirebon.</p>
+                            </div>
+                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
+                                <div class="font-bold text-navy-dark mb-1">Stasiun Kereta Api</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Terhubung dari Stasiun Cirebon (Kejaksan) dan Stasiun Cirebon Prujakan melalui jaringan jalan kota.</p>
+                            </div>
+                            <div class="rounded-lg bg-surface p-3.5 border border-border-soft">
+                                <div class="font-bold text-navy-dark mb-1">Koridor Kota Cirebon</div>
+                                <p class="text-xs text-text-muted leading-relaxed">Akses langsung di koridor Jl. Jenderal Sudirman, Kecamatan Harjamukti, Kota Cirebon.</p>
+                            </div>
                         </div>
                     </div>
                 </div>

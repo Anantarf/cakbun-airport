@@ -4,12 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactRequest;
 use App\Models\ContactMessage;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('contact.index');
+        $ticketQuery = strtoupper(trim((string) $request->query('tiket', '')));
+        $trackedMessage = null;
+
+        if ($ticketQuery !== '') {
+            $trackedMessage = ContactMessage::query()
+                ->where('ticket_code', $ticketQuery)
+                ->first();
+        }
+
+        return view('contact.index', compact('ticketQuery', 'trackedMessage'));
     }
 
     public function store(StoreContactRequest $request)
@@ -20,10 +30,10 @@ class ContactController extends Controller
                 ->with('success', 'Terima kasih, pesan Anda telah berhasil dikirim. Kami akan menindaklanjuti pesan Anda secepatnya.');
         }
 
-        // Add to database
-        ContactMessage::create($request->validated());
+        $message = ContactMessage::create($request->validated());
 
         return redirect()->route('contact.index')
-            ->with('success', 'Terima kasih, pesan Anda telah berhasil dikirim. Kami akan menindaklanjuti pesan Anda secepatnya.');
+            ->with('ticket_code', $message->ticket_code)
+            ->with('success', "Terima kasih, pesan Anda telah berhasil dikirim dengan nomor tiket {$message->ticket_code}. Simpan nomor ini untuk memantau status tindak lanjut.");
     }
 }

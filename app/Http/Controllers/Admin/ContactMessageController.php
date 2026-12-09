@@ -24,7 +24,8 @@ class ContactMessageController extends Controller
 
         $messages = ContactMessage::query()
             ->when($search !== '', fn ($q) => $q->where(function ($sub) use ($search) {
-                $sub->where('name', 'like', "%{$search}%")
+                $sub->where('ticket_code', 'like', "%{$search}%")
+                    ->orWhere('name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%")
                     ->orWhere('subject', 'like', "%{$search}%");
             }))

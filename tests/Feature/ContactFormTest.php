@@ -65,4 +65,23 @@ class ContactFormTest extends TestCase
 
         $this->assertSame(3, ContactMessage::count());
     }
+
+    public function test_submission_generates_ticket_code_and_can_be_tracked(): void
+    {
+        $response = $this->post(route('contact.store'), $this->validPayload([
+            'subject' => 'Permohonan Informasi Charter',
+        ]));
+
+        $response->assertRedirect(route('contact.index'))
+            ->assertSessionHas('ticket_code');
+
+        $message = ContactMessage::firstOrFail();
+        $this->assertMatchesRegularExpression('/^CBN-\d{4}-\d{4}$/', $message->ticket_code);
+
+        $this->get(route('contact.index', ['tiket' => $message->ticket_code]))
+            ->assertOk()
+            ->assertSee($message->ticket_code)
+            ->assertSee('Permohonan Informasi Charter')
+            ->assertSee('Baru Diterima');
+    }
 }
