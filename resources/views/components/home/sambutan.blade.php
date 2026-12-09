@@ -3,7 +3,7 @@
 <!-- Section: Sambutan -->
     <section class="bg-surface mega-mendung-surface py-12 lg:py-14 relative z-0">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="flex flex-col-reverse lg:grid lg:grid-cols-[1fr_300px] gap-8 lg:gap-12 items-start scroll-animate opacity-100 translate-y-0 transition duration-300 ease-out">
+            <div class="flex flex-col-reverse lg:grid lg:grid-cols-[1fr_300px] gap-8 lg:gap-12 items-start scroll-animate opacity-0 translate-y-4 transition-[opacity,transform] duration-500 ease-out">
                 <div class="max-w-[70ch]">
                     <h2 class="font-sans text-xl md:text-2xl font-bold text-navy mb-5">Sambutan Kepala Bandar Udara</h2>
 
