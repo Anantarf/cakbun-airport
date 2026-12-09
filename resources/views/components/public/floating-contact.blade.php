@@ -1,5 +1,8 @@
 @php
-    $phoneNumber = '0231484085';
+    $phoneNumber = \App\Support\SiteSettings::phoneDigits();
+    $phoneLabel = \App\Support\SiteSettings::get('phone_primary');
+    $waNumber = \App\Support\SiteSettings::get('whatsapp');
+    $operatingHours = \App\Support\SiteSettings::get('operating_hours');
 @endphp
 <style>
 @keyframes heartbeat-button {
@@ -113,16 +116,29 @@
         <div class="p-2 bg-surface">
             <div class="bg-white rounded-2xl overflow-hidden border border-border-soft shadow-sm">
                 <!-- Action 1 -->
-                <a href="tel:{{ $phoneNumber }}" class="group flex items-center gap-4 p-4 hover:bg-surface focus-visible:bg-surface focus-visible:outline-none transition-colors duration-300 border-b border-border-soft">
-                    <div class="w-10 h-10 rounded-full bg-success-soft flex items-center justify-center shrink-0 group-hover:bg-success transition-colors duration-300">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5 text-success group-hover:text-white transition-colors duration-300"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.265-3.965-6.861-6.86l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                    </div>
-                    <div class="flex-1">
-                        <div class="text-sm font-bold text-navy group-hover:text-success transition-colors duration-300">Telepon Kantor</div>
-                        <div class="text-xs text-text-muted mt-0.5">(0231) 484085</div>
-                    </div>
-                    <svg class="w-4 h-4 text-text-muted group-hover:text-success group-hover:translate-x-1 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-                </a>
+                @if($waNumber !== '')
+                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $waNumber) }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 hover:bg-surface focus-visible:bg-surface focus-visible:outline-none transition-colors duration-300 border-b border-border-soft">
+                        <div class="w-10 h-10 rounded-full bg-success-soft flex items-center justify-center shrink-0 group-hover:bg-success transition-colors duration-300">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5 text-success group-hover:text-white transition-colors duration-300"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.265-3.965-6.861-6.86l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-sm font-bold text-navy group-hover:text-success transition-colors duration-300">WhatsApp Resmi</div>
+                            <div class="text-xs text-text-muted mt-0.5">{{ $waNumber }}</div>
+                        </div>
+                        <svg class="w-4 h-4 text-text-muted group-hover:text-success group-hover:translate-x-1 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                    </a>
+                @else
+                    <a href="tel:{{ $phoneNumber }}" class="group flex items-center gap-4 p-4 hover:bg-surface focus-visible:bg-surface focus-visible:outline-none transition-colors duration-300 border-b border-border-soft">
+                        <div class="w-10 h-10 rounded-full bg-success-soft flex items-center justify-center shrink-0 group-hover:bg-success transition-colors duration-300">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5 text-success group-hover:text-white transition-colors duration-300"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.265-3.965-6.861-6.86l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-sm font-bold text-navy group-hover:text-success transition-colors duration-300">Telepon Kantor</div>
+                            <div class="text-xs text-text-muted mt-0.5">{{ $phoneLabel }}</div>
+                        </div>
+                        <svg class="w-4 h-4 text-text-muted group-hover:text-success group-hover:translate-x-1 transition duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                    </a>
+                @endif
 
                 <!-- Action 2 -->
                 <a href="{{ route('contact.index') }}" class="group flex items-center gap-4 p-4 hover:bg-surface focus-visible:bg-surface focus-visible:outline-none transition-colors duration-300">
@@ -144,7 +160,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
             </span>
-            <span class="text-xs font-semibold text-navy/70">Jam Pelayanan: Senin–Jumat, 08.00–16.00 WIB</span>
+            <span class="text-xs font-semibold text-navy/70">Jam Pelayanan: {{ $operatingHours }}</span>
         </div>
     </div>
 

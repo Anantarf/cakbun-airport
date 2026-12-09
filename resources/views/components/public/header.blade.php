@@ -36,7 +36,7 @@
          :class="(transparent && !scrolled) ? 'h-20 md:h-24 py-4' : 'h-16 md:h-20 py-2'">
 
         <a href="{{ route('home') }}" class="group flex min-w-0 shrink-0 items-center py-2">
-            <img src="{{ asset('images/logo-header.png') }}" alt="Bandara Cakrabhuwana"
+            <img src="{{ \App\Support\SiteSettings::imageUrl('logo_header', 'images/logo-header.png') }}" alt="{{ \App\Support\SiteSettings::get('airport_name') }}"
                     width="176" height="44"
                     class="h-10 w-auto max-w-[11rem] object-contain transition-transform duration-300 group-hover:scale-[1.02] md:h-11 md:max-w-[13rem]"
                     :class="(transparent && !scrolled) ? 'brightness-0 invert drop-shadow-md' : 'drop-shadow-md'">
@@ -80,7 +80,7 @@
                 </div>
             @endforeach
 
-            <a href="https://hubud.kemenhub.go.id/upbu/cakrabhuwana/ppid/kontak" target="_blank" rel="noopener noreferrer" class="group relative px-2 py-2 text-sm font-bold hover:text-gold transition-colors inline-flex items-center gap-1">
+            <a href="{{ \App\Support\SiteSettings::get('ppid_external_url') }}" target="_blank" rel="noopener noreferrer" class="group relative px-2 py-2 text-sm font-bold hover:text-gold transition-colors inline-flex items-center gap-1">
                 PPID
                 <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gold transition duration-300 group-hover:w-[calc(100%-1.5rem)] rounded-full"></span>
@@ -131,15 +131,15 @@
                 </div>
             @endforeach
 
-            <a href="https://hubud.kemenhub.go.id/upbu/cakrabhuwana/ppid/kontak" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-text-main hover:text-navy rounded-md">
+            <a href="{{ \App\Support\SiteSettings::get('ppid_external_url') }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-text-main hover:text-navy rounded-md">
                 <span>PPID</span>
                 <svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
             </a>
             <a href="{{ route('contact.index') }}" class="block px-3 py-2.5 text-sm font-medium text-text-main hover:text-navy rounded-md">Kontak</a>
             <div class="pt-2 pb-1">
-                <a href="tel:0231484085" class="flex items-center gap-2 px-3 py-2 text-sm text-navy font-medium">
+                <a href="tel:{{ \App\Support\SiteSettings::phoneDigits() }}" class="flex items-center gap-2 px-3 py-2 text-sm text-navy font-medium">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.265-3.965-6.861-6.86l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
-                    (0231) 484085
+                    {{ \App\Support\SiteSettings::get('phone_primary') }}
                 </a>
             </div>
         </nav>

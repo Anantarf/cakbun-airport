@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\PpidDocumentController as AdminPpidDocumentController;
 use App\Http\Controllers\Admin\RedirectController as AdminRedirectController;
+use App\Http\Controllers\Admin\SiteSettingController as AdminSiteSettingController;
 use App\Http\Controllers\Admin\SurveyReportController as AdminSurveyReportController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ContactController;
@@ -95,6 +96,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('media', AdminMediaController::class)->except(['show']);
         Route::resource('redirects', AdminRedirectController::class)->except(['show']);
         Route::resource('users', AdminUserController::class)->except(['show']);
+        Route::get('/settings', [AdminSiteSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [AdminSiteSettingController::class, 'update'])->name('settings.update');
     });
 });
 

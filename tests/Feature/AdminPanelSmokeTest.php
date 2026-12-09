@@ -309,4 +309,56 @@ class AdminPanelSmokeTest extends TestCase
             ->get(route('admin.users.index'))
             ->assertForbidden();
     }
+
+    public function test_admin_can_update_site_settings_and_reflects_on_public_pages(): void
+    {
+        Storage::fake('public');
+        $admin = $this->makeAdmin();
+
+        $this->actingAs($admin)
+            ->get(route('admin.settings.edit'))
+            ->assertOk()
+            ->assertSee('Identitas & Visual', false);
+
+        $this->actingAs($admin)
+            ->put(route('admin.settings.update'), [
+                'airport_name' => 'Bandara Cakrabhuwana',
+                'airport_official_name' => 'Bandar Udara Cakrabhuwana',
+                'unit_name' => 'Kantor UPBU Kelas III Cakrabhuwana Cirebon',
+                'iata_code' => 'CBN',
+                'icao_code' => 'WICD',
+                'welcome_name' => 'Kepala Bandara Baru Test',
+                'welcome_title' => 'Kepala Kantor UPBU Kelas III Cakrabhuwana Cirebon',
+                'welcome_text' => "Paragraf satu uji.\n\nParagraf dua uji.",
+                'address' => 'Jl. Jenderal Sudirman No. 99, Cirebon',
+                'address_short' => 'Jl. Jenderal Sudirman No. 99',
+                'address_district' => 'Kec. Harjamukti, Kota Cirebon',
+                'address_region' => 'Jawa Barat 45144',
+                'phone_primary' => '(0231) 999888',
+                'phone_secondary' => '',
+                'email' => 'info@bandara-cakrabhuwana.com',
+                'whatsapp' => '6281234567890',
+                'operating_hours' => 'Senin–Sabtu, 07.00–17.00 WIB',
+                'operating_notes' => 'Catatan operasional uji',
+                'instagram_url' => 'https://www.instagram.com/bandara_cakrabhuwanacirebon',
+                'welcome_photo_file' => UploadedFile::fake()->image('kepala.jpg', 600, 750),
+            ])
+            ->assertRedirect(route('admin.settings.edit'));
+
+        $this->assertDatabaseHas('site_settings', [
+            'key' => 'welcome_name',
+            'value' => 'Kepala Bandara Baru Test',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Kepala Bandara Baru Test')
+            ->assertSee('(0231) 999888');
+
+        $this->get(route('contact.index'))
+            ->assertOk()
+            ->assertSee('Jl. Jenderal Sudirman No. 99, Cirebon')
+            ->assertSee('info@bandara-cakrabhuwana.com')
+            ->assertSee('Senin–Sabtu, 07.00–17.00 WIB');
+    }
 }

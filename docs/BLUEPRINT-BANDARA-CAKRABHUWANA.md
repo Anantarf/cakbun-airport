@@ -259,7 +259,7 @@ Bagian ini berisi rekomendasi pembeda dari website Kalimarau agar Bandara Cakrab
 ### Kategori 5: Upgrade Arsitektur Teknis & Fitur Admin
 *Perbaikan di balik layar agar website jauh lebih mudah dikelola dibanding versi Kalimarau.*
 
-- [ ] **Opsi 5A — Sentralisasi Pengaturan Bandara (`config/airport.php` + Halaman `SiteSettings` di Admin)**
+- [x] **Opsi 5A — Sentralisasi Pengaturan Bandara (`SiteSettings` + Halaman `/admin/settings`) (DIPILIH & SELESAI)**
   - **Upgrade:** Semua data yang sebelumnya *hardcode* di Blade (nama bandara, kode IATA/ICAO, alamat, koordinat peta/cuaca, nomor WA, link sosmed, teks & foto sambutan Kepala Bandara, jam operasional) dipindahkan ke **Menu Pengaturan Situs di Admin** (dengan fallback config).
   - **Dampak:** Admin bisa mengganti Kepala Bandara, kontak, atau pengumuman tanpa perlu menyentuh kode/deploy ulang. *(Sangat direkomendasikan!)*
 

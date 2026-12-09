@@ -39,7 +39,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-text-main">Alamat</h3>
-                                <p class="text-text-muted mt-1">Jl. Jenderal Sudirman No. 1, Kel. Kalijaga, Kec. Harjamukti, Kota Cirebon, Jawa Barat 45144</p>
+                                <p class="text-text-muted mt-1">{{ \App\Support\SiteSettings::get('address') }}</p>
                             </div>
                         </div>
 
@@ -49,8 +49,16 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-text-main">Telepon Resmi</h3>
-                                <p class="text-text-muted mt-1">(0231) 484085 / (0231) 484540</p>
-                                <a href="tel:0231484085" class="text-success hover:text-success font-medium text-sm mt-1 inline-block">Hubungi via Telepon</a>
+                                <p class="text-text-muted mt-1">
+                                    {{ \App\Support\SiteSettings::get('phone_primary') }}
+                                    @if($sec = \App\Support\SiteSettings::get('phone_secondary'))
+                                        / {{ $sec }}
+                                    @endif
+                                </p>
+                                <a href="tel:{{ \App\Support\SiteSettings::phoneDigits() }}" class="text-success hover:text-success font-medium text-sm mt-1 inline-block">Hubungi via Telepon</a>
+                                @if($wa = \App\Support\SiteSettings::get('whatsapp'))
+                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $wa) }}" target="_blank" rel="noopener noreferrer" class="text-success hover:text-success font-medium text-sm mt-1 ml-3 inline-block">WhatsApp</a>
+                                @endif
                             </div>
                         </div>
 
@@ -60,7 +68,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold text-text-main">Email</h3>
-                                <p class="text-text-muted mt-1">cakrabhuwana_airport@yahoo.co.id</p>
+                                <p class="text-text-muted mt-1">{{ \App\Support\SiteSettings::get('email') }}</p>
                             </div>
                         </div>
                     </div>
@@ -72,13 +80,15 @@
                             </div>
                             <div>
                                 <h2 class="text-xl font-extrabold text-navy-dark">Jam Pelayanan Operasional</h2>
-                                <p class="text-sm text-text-muted">Bandara Cakrabhuwana</p>
+                                <p class="text-sm text-text-muted">{{ \App\Support\SiteSettings::get('airport_name') }}</p>
                             </div>
                         </div>
 
                         <div class="rounded-xl border border-gold/30 bg-gold/10 px-4 py-2.5 text-center">
-                            <p class="text-lg md:text-xl font-extrabold tracking-wide text-navy-dark">Senin–Jumat, 08.00–16.00 WIB</p>
-                            <p class="text-xs text-text-muted mt-1">Serta mengikuti jadwal latihan terbang (flight training)</p>
+                            <p class="text-lg md:text-xl font-extrabold tracking-wide text-navy-dark">{{ \App\Support\SiteSettings::get('operating_hours') }}</p>
+                            @if($notes = \App\Support\SiteSettings::get('operating_notes'))
+                                <p class="text-xs text-text-muted mt-1">{{ $notes }}</p>
+                            @endif
                         </div>
 
                         <p class="mt-4 text-text-muted leading-relaxed">Kami berkomitmen memberikan pelayanan yang nyaman, profesional, aman, dan terpercaya bagi seluruh pengguna jasa bandara.</p>
