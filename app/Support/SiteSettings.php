@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
 
@@ -137,6 +138,10 @@ final class SiteSettings
         }
 
         self::clearCache();
+
+        if (DB::transactionLevel() > 0) {
+            DB::afterCommit([self::class, 'clearCache']);
+        }
     }
 
     public static function clearCache(): void

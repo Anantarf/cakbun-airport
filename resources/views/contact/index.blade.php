@@ -97,7 +97,8 @@
                             <x-lightbox-image
                                 src="{{ asset('images/jam-pelayanan-operasional.jpeg') }}"
                                 alt="Jam Pelayanan Operasional Bandara Cakrabhuwana Senin–Jumat pukul 08.00–16.00 WIB"
-                                figure-class="mt-6" />
+                                figure-class="mt-5"
+                                img-class="max-h-52 w-full object-cover rounded-lg" />
                         @endif
                     </div>
                 </div>
@@ -169,8 +170,22 @@
                     </div>
 
                     <!-- Maps Section -->
-                    <div class="mt-6 bg-white p-1.5 rounded-xl shadow-sm border border-border-soft overflow-hidden relative" style="height: 450px;">
-                        <iframe :src="loaded ? 'https://www.google.com/maps?q=Bandar+Udara+Cakrabhuwana,+Cirebon&output=embed' : ''" width="100%" height="100%" class="rounded-lg" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <div class="mt-6 bg-white p-1.5 rounded-xl shadow-sm border border-border-soft overflow-hidden">
+                        <div class="h-64 sm:h-80 lg:h-[380px] w-full rounded-lg overflow-hidden bg-surface">
+                            <iframe
+                                title="Peta Lokasi {{ \App\Support\SiteSettings::get('airport_name') }}"
+                                src="https://www.google.com/maps?q=Bandar+Udara+Cakrabhuwana,+Cirebon&output=embed"
+                                width="100%"
+                                height="100%"
+                                class="w-full h-full border-0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="px-3 py-2 flex items-center justify-between text-xs text-text-muted">
+                            <span>Koordinat ARP: -6.756583, 108.539964</span>
+                            <a href="https://maps.google.com/?q=-6.756583,108.539964" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy hover:underline">Buka di Google Maps</a>
+                        </div>
                     </div>
                 </div>
             </div>

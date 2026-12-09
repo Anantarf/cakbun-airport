@@ -3,21 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\AdminImageUploader;
+use App\Services\AdminSiteSettingsImageManager;
 use App\Support\SiteSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Throwable;
 
 class SiteSettingController extends Controller
 {
-    protected const IMAGE_FIELDS = [
-        'logo_header_file' => 'logo_header',
-        'logo_blu_file' => 'logo_blu',
-        'hero_image_file' => 'hero_image',
-        'welcome_photo_file' => 'welcome_photo',
-    ];
-
     public function edit(): View
     {
         $settings = SiteSettings::all();
@@ -25,7 +20,7 @@ class SiteSettingController extends Controller
         return view('admin.settings.edit', compact('settings'));
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request, AdminSiteSettingsImageManager $images): RedirectResponse
     {
         $validated = $request->validate([
             'airport_name' => ['required', 'string', 'max:120'],
@@ -62,30 +57,29 @@ class SiteSettingController extends Controller
 
         $payload = [];
         foreach ($validated as $key => $value) {
-            if (! array_key_exists($key, self::IMAGE_FIELDS)) {
+            if (! array_key_exists($key, AdminSiteSettingsImageManager::IMAGE_FIELDS)) {
                 $payload[$key] = trim((string) ($value ?? ''));
             }
         }
 
-        foreach (self::IMAGE_FIELDS as $inputName => $settingKey) {
-            if ($request->boolean('reset_'.$settingKey)) {
-                $old = $current[$settingKey] ?? '';
-                if ($old !== '' && ! str_starts_with($old, 'images/')) {
-                    AdminImageUploader::delete($old);
-                }
-                $payload[$settingKey] = $defaults[$settingKey];
-            }
-
-            if ($request->hasFile($inputName)) {
-                $old = $current[$settingKey] ?? '';
-                if ($old !== '' && ! str_starts_with($old, 'images/')) {
-                    AdminImageUploader::delete($old);
-                }
-                $payload[$settingKey] = AdminImageUploader::storeAsWebp($request->file($inputName), 'settings');
-            }
+        $uploads = [];
+        $resets = [];
+        foreach (AdminSiteSettingsImageManager::IMAGE_FIELDS as $inputName => $settingKey) {
+            $uploads[$inputName] = $request->file($inputName);
+            $resets[$settingKey] = $request->boolean('reset_'.$settingKey);
         }
 
-        SiteSettings::setMany($payload, 'site');
+        $imageChanges = $images->prepare($current, $defaults, $uploads, $resets);
+        $payload += $imageChanges['payload'];
+
+        try {
+            DB::transaction(fn () => SiteSettings::setMany($payload, 'site'));
+        } catch (Throwable $exception) {
+            $images->deleteFiles($imageChanges['new_paths']);
+            throw $exception;
+        }
+
+        $images->deleteFiles($imageChanges['old_paths']);
 
         return redirect()->route('admin.settings.edit')->with('success', 'Pengaturan situs berhasil disimpan.');
     }

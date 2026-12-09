@@ -94,9 +94,9 @@
                      x-transition:enter-start="opacity-0 translate-y-2"
                      x-transition:enter-end="opacity-100 translate-y-0">
                     @if($arrivals->isEmpty())
-                        <div class="py-20 px-4 text-center">
-                            <h3 class="text-xl font-bold text-white mb-2">Belum ada jadwal aktif</h3>
-                            <p class="text-white/50 max-w-md mx-auto">Data jadwal kedatangan penerbangan sedang dalam proses pembaruan dari maskapai terkait.</p>
+                        <div class="py-10 sm:py-12 px-4 text-center">
+                            <h3 class="text-lg font-bold text-white mb-1.5">Belum ada jadwal kedatangan aktif</h3>
+                            <p class="text-sm text-white/60 max-w-md mx-auto">Saat ini Bandara Cakrabhuwana melayani operasional non-reguler, sekolah penerbang, dan charter.</p>
                         </div>
                     @else
                         <div class="md:hidden px-4 py-2 text-right text-xs text-gold/80 font-medium flex items-center justify-end gap-1 border-b border-white/5">
@@ -151,9 +151,9 @@
                      x-transition:enter-start="opacity-0 translate-y-2"
                      x-transition:enter-end="opacity-100 translate-y-0">
                     @if($departures->isEmpty())
-                        <div class="py-20 px-4 text-center">
-                            <h3 class="text-xl font-bold text-white mb-2">Belum ada jadwal aktif</h3>
-                            <p class="text-white/50 max-w-md mx-auto">Data jadwal keberangkatan penerbangan sedang dalam proses pembaruan dari maskapai terkait.</p>
+                        <div class="py-10 sm:py-12 px-4 text-center">
+                            <h3 class="text-lg font-bold text-white mb-1.5">Belum ada jadwal keberangkatan aktif</h3>
+                            <p class="text-sm text-white/60 max-w-md mx-auto">Saat ini Bandara Cakrabhuwana melayani operasional non-reguler, sekolah penerbang, dan charter.</p>
                         </div>
                     @else
                         <div class="md:hidden px-4 py-2 text-right text-xs text-gold/80 font-medium flex items-center justify-end gap-1 border-b border-white/5">
