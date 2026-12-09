@@ -65,7 +65,7 @@
                                 type="text"
                                 x-model="searchQuery"
                                 placeholder="Cari kota rute, nomor, atau maskapai..."
-                                class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 pl-10 text-sm text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all">
+                                class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 pl-10 text-sm text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-colors">
                             <svg class="w-4 h-4 text-white/40 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             <button x-show="searchQuery" @click="searchQuery = ''" class="absolute right-3 top-3 text-white/40 hover:text-white" title="Hapus pencarian">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -75,7 +75,7 @@
                         <div class="sm:col-span-5 relative">
                             <select
                                 x-model="selectedAirline"
-                                class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all appearance-none cursor-pointer">
+                                class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-colors appearance-none cursor-pointer">
                                 <option value="" class="bg-navy-dark text-white">Semua Maskapai</option>
                                 @foreach($allAirlines as $airlineName)
                                     <option value="{{ $airlineName }}" class="bg-navy-dark text-white">{{ $airlineName }}</option>

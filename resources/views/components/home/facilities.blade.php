@@ -2,7 +2,7 @@
 
 <!-- Section 5: Fasilitas Bandara -->
     <section id="fasilitas" class="py-16 lg:py-24 bg-surface border-t border-border-soft/70">
-        <div class="max-w-7xl mx-auto px-4 scroll-animate opacity-100 translate-y-0 transition duration-300 ease-out delay-75">
+        <div class="max-w-7xl mx-auto px-4 scroll-animate opacity-0 translate-y-4 transition-[opacity,transform] duration-500 ease-out delay-75">
             <div class="flex flex-col sm:flex-row items-end justify-between mb-8 gap-4">
                 <div>
                     <h2 class="font-sans text-3xl md:text-4xl font-extrabold tracking-tight text-navy">Fasilitas Bandara</h2>
@@ -17,7 +17,7 @@
                         <div class="group bg-white rounded-xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition duration-500">
                             <a href="{{ route('pages.show', 'fasilitas-bandara') }}" class="block w-full h-full">
                                 <div class="relative overflow-hidden bg-navy-dark aspect-[4/3]">
-                                    <img src="{{ $item['img'] }}" alt="{{ $item['title'] }}" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out">
+                                    <img src="{{ $item['img'] }}" alt="{{ $item['title'] }}" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                 </div>
                                 <div class="p-5">
