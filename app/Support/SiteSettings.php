@@ -46,7 +46,7 @@ final class SiteSettings
             'email' => 'cakrabhuwana_airport@yahoo.co.id',
             'whatsapp' => '',
             'operating_hours' => 'Senin–Jumat, 08.00–16.00 WIB',
-            'operating_notes' => 'Serta mengikuti jadwal latihan terbang (flight training)',
+            'operating_notes' => '',
 
             // Media Sosial & Tautan Resmi
             'instagram_url' => 'https://www.instagram.com/bandara_cakrabhuwanacirebon',
@@ -80,7 +80,7 @@ final class SiteSettings
             foreach ($stored as $key => $value) {
                 if (array_key_exists($key, $merged) && $value !== '') {
                     $merged[$key] = $value;
-                } elseif (in_array($key, ['whatsapp', 'facebook_url', 'youtube_url', 'tiktok_url'], true)) {
+                } elseif (in_array($key, ['whatsapp', 'operating_notes', 'facebook_url', 'youtube_url', 'tiktok_url'], true)) {
                     $merged[$key] = $value;
                 }
             }
