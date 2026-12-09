@@ -11,7 +11,7 @@
         </div>
     </div>
 
-    <div class="py-16 md:py-24 bg-white" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 100)">
+    <div class="py-16 md:py-24 bg-white mega-mendung-surface" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 100)">
         <div class="max-w-2xl mx-auto px-4 text-center">
             <h1 x-show="loaded"
                 x-cloak

@@ -16,7 +16,7 @@
         ]" />
 
     <!-- FAQ Content Section -->
-    <section class="bg-white pb-12">
+    <section class="bg-white mega-mendung-surface pb-12">
         <div class="max-w-4xl mx-auto px-4" x-data="{ activeAccordion: null, searchQuery: '', loaded: true }">
 
             <!-- Live Search Bar -->
