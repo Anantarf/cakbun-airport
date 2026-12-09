@@ -26,7 +26,7 @@
 <header class="fixed inset-x-0 top-0 z-50 w-full overflow-x-clip transition duration-300 ease-out"
         x-data="{ mobileOpen: false, scrolled: false, transparent: {{ $transparent ? 'true' : 'false' }} }"
         x-init="scrolled = (window.scrollY > 24)"
-        @scroll.window.passive.throttle.50ms="scrolled = (window.scrollY > 24)"
+        @scroll.window.passive="scrolled = (window.scrollY > 24)"
         :class="(transparent && !scrolled) ? 'bg-transparent' : 'bg-white shadow-md border-b border-border-soft'">
 
     <x-public.announcement-banner />
