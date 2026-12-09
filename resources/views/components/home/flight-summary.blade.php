@@ -50,15 +50,17 @@
             <div class="overflow-x-auto">
                 <div class="min-w-full md:min-w-[720px]">
                     <!-- Table Header -->
-                    <div class="hidden md:grid grid-cols-[1.3fr_2.6fr_1fr_1fr] gap-4 px-8 py-3 text-white/50 text-xs font-bold tracking-wide uppercase mb-2">
+                    <div x-show="filteredFlights.length > 0" x-cloak class="hidden md:grid grid-cols-[1.3fr_2.6fr_1fr_1fr] gap-4 px-8 py-3 text-white/50 text-xs font-bold tracking-wide uppercase mb-2">
                         <div>Maskapai</div>
                         <div x-text="tab === 'kedatangan' ? 'Dari' : 'Tujuan'"></div>
                         <div>Nomor</div>
                         <div>Waktu</div>
                     </div>
 
-                    <div x-show="filteredFlights.length === 0" x-cloak class="px-6 py-12 text-center text-white/50 bg-white/5 rounded-2xl border border-white/10">
-                        <p class="text-base font-medium">Belum ada jadwal aktif saat ini.</p>
+                    <div x-show="filteredFlights.length === 0" x-cloak class="px-6 py-10 text-center bg-white/5 rounded-2xl border border-white/10 max-w-2xl mx-auto">
+                        <svg class="w-12 h-12 text-white/50 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.8 19.2 16 11l3.5-3.5C21 6 21 4 21 4s-2 0-3.5 1.5L14 9 5.8 6.2c-.5-.2-1.1 0-1.4.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 4.1c.4.4.9.5 1.3.3l.5-.3c.5-.3.7-.9.5-1.4z"></path></svg>
+                        <h3 class="text-lg font-bold text-white mb-1.5">Belum Ada Jadwal Aktif</h3>
+                        <p class="text-sm text-white/60">Jadwal penerbangan aktif saat ini belum tersedia dan akan tampil di sini setelah diperbarui.</p>
                     </div>
 
                     <!-- Table Rows -->
