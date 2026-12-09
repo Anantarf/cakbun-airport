@@ -9,7 +9,7 @@ return [
         'jabatan' => 'Kepala Kantor UPBU Kelas III Cakrabhuwana Cirebon',
         'teks' => [
             'Selamat datang di portal resmi Bandar Udara Cakrabhuwana Cirebon. Kehadiran portal ini bertujuan memudahkan masyarakat dan pengguna jasa dalam mengakses layanan kebandarudaraan secara jelas, cepat, dan tepercaya.',
-            'Kami berkomitmen menjaga keselamatan, keamanan, serta mutu operasional penerbangan—mulai dari penerbangan non-reguler, aktivitas sekolah penerbang, hingga pelayanan publik dan keterbukaan informasi (PPID).',
+            'Kami berkomitmen menjaga keselamatan, keamanan, serta mutu operasional penerbangan, meliputi penerbangan non-reguler, sekolah penerbang, hingga pelayanan publik dan keterbukaan informasi (PPID).',
             'Kami mengajak seluruh masyarakat memanfaatkan portal ini sebagai sarana informasi sekaligus komunikasi demi terus meningkatkan kualitas layanan Bandara Cakrabhuwana bagi Kota Cirebon dan wilayah sekitarnya.',
         ],
         'foto' => 'images/people/kepala-bandara.jpg',
