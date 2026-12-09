@@ -98,7 +98,7 @@ body {
 }
 
 .mega-mendung-pattern::before {
-  opacity: 0.16;
+  opacity: 0.08;
   mix-blend-mode: screen;
 }
 
