@@ -8,9 +8,9 @@ return [
         'nama' => 'Yudhy Anggara R.B.P., S.E., M.A.',
         'jabatan' => 'Kepala Kantor UPBU Kelas III Cakrabhuwana Cirebon',
         'teks' => [
-            'Selamat datang di portal resmi Bandar Udara Cakrabhuwana Cirebon. Website ini hadir sebagai kanal informasi resmi untuk memudahkan masyarakat dan pengguna jasa memperoleh informasi layanan kebandarudaraan secara jelas dan tepercaya.',
-            'Kami berkomitmen menjaga keselamatan, keamanan, dan kualitas pelayanan operasional penerbangan, termasuk layanan penerbangan non-reguler, sekolah penerbang, serta pelayanan publik dan keterbukaan informasi (PPID).',
-            'Kami mengundang masyarakat untuk memanfaatkan portal ini sebagai sarana informasi dan komunikasi demi peningkatan mutu pelayanan Bandara Cakrabhuwana bagi Kota Cirebon dan wilayah sekitarnya.',
+            'Selamat datang di portal resmi Bandar Udara Cakrabhuwana Cirebon. Kehadiran portal ini bertujuan memudahkan masyarakat dan pengguna jasa dalam mengakses layanan kebandarudaraan secara jelas, cepat, dan tepercaya.',
+            'Kami berkomitmen menjaga keselamatan, keamanan, serta mutu operasional penerbangan—mulai dari penerbangan non-reguler, aktivitas sekolah penerbang, hingga pelayanan publik dan keterbukaan informasi (PPID).',
+            'Kami mengajak seluruh masyarakat memanfaatkan portal ini sebagai sarana informasi sekaligus komunikasi demi terus meningkatkan kualitas layanan Bandara Cakrabhuwana bagi Kota Cirebon dan wilayah sekitarnya.',
         ],
         'foto' => 'images/people/kepala-bandara.jpg',
     ],

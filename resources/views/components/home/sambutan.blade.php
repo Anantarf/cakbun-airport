@@ -9,7 +9,7 @@
 
                     <div class="space-y-5 text-text-muted">
                         @foreach($sambutan['teks'] as $paragraph)
-                            <p class="font-sans italic text-lg leading-[1.75] text-pretty">"{{ $paragraph }}"</p>
+                            <p class="font-sans italic text-lg leading-[1.75] text-pretty">{{ $loop->first ? '“' : '' }}{{ $paragraph }}{{ $loop->last ? '”' : '' }}</p>
                         @endforeach
                     </div>
 
