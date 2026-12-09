@@ -90,10 +90,19 @@
                             </div>
                         </div>
 
+                        @php
+                            $hoursRaw = \App\Support\SiteSettings::get('operating_hours');
+                            $hoursParts = str_contains($hoursRaw, ',') ? array_map('trim', explode(',', $hoursRaw, 2)) : [$hoursRaw];
+                        @endphp
                         <div class="rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-center">
-                            <p class="text-base sm:text-lg font-bold text-navy-dark tabular-nums leading-snug">{{ \App\Support\SiteSettings::get('operating_hours') }}</p>
+                            @if(count($hoursParts) === 2)
+                                <p class="text-xs font-semibold text-gold-ink">{{ $hoursParts[0] }}</p>
+                                <p class="text-lg sm:text-xl font-bold text-navy-dark tabular-nums leading-snug mt-0.5">{{ $hoursParts[1] }}</p>
+                            @else
+                                <p class="text-base sm:text-lg font-bold text-navy-dark tabular-nums leading-snug">{{ $hoursRaw }}</p>
+                            @endif
                             @if($notes = \App\Support\SiteSettings::get('operating_notes'))
-                                <p class="text-xs text-text-muted mt-1">{{ $notes }}</p>
+                                <p class="text-xs text-text-muted mt-1.5">{{ $notes }}</p>
                             @endif
                         </div>
 
