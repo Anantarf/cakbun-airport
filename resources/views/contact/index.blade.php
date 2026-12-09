@@ -80,24 +80,24 @@
                     </div>
 
                     <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-border-soft">
-                        <div class="flex items-center gap-4 mb-5">
-                            <div class="w-12 h-12 bg-gold/10 text-gold-ink rounded-full flex items-center justify-center flex-shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path></svg>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-10 h-10 bg-gold/10 text-gold-ink rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path></svg>
                             </div>
                             <div>
-                                <h2 class="text-xl font-extrabold text-navy-dark">Jam Pelayanan Operasional</h2>
-                                <p class="text-sm text-text-muted">{{ \App\Support\SiteSettings::get('airport_name') }}</p>
+                                <h2 class="card-title leading-snug">Jam Pelayanan Operasional</h2>
+                                <p class="text-xs text-text-muted">{{ \App\Support\SiteSettings::get('airport_name') }}</p>
                             </div>
                         </div>
 
-                        <div class="rounded-xl border border-gold/30 bg-gold/10 px-4 py-2.5 text-center">
-                            <p class="text-lg md:text-xl font-extrabold tracking-wide text-navy-dark">{{ \App\Support\SiteSettings::get('operating_hours') }}</p>
+                        <div class="rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-center">
+                            <p class="text-base sm:text-lg font-bold text-navy-dark tabular-nums leading-snug">{{ \App\Support\SiteSettings::get('operating_hours') }}</p>
                             @if($notes = \App\Support\SiteSettings::get('operating_notes'))
                                 <p class="text-xs text-text-muted mt-1">{{ $notes }}</p>
                             @endif
                         </div>
 
-                        <p class="mt-4 text-text-muted leading-relaxed">Kami berkomitmen memberikan pelayanan yang nyaman, profesional, aman, dan terpercaya bagi seluruh pengguna jasa bandara.</p>
+                        <p class="mt-4 text-sm text-text-muted leading-relaxed">Kami berkomitmen memberikan pelayanan yang nyaman, profesional, aman, dan terpercaya bagi seluruh pengguna jasa bandara.</p>
 
                         @if(file_exists(public_path('images/jam-pelayanan-operasional.jpeg')))
                             <x-lightbox-image
