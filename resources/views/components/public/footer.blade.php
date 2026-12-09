@@ -1,15 +1,15 @@
 <footer class="bg-navy-dark text-white/70 border-t-2 border-gold/70 mega-mendung-pattern">
     <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] gap-8 lg:gap-10 mb-10">
             <!-- Brand -->
             <div class="space-y-4">
-                <div class="flex items-center gap-4">
-                    <div class="p-2 bg-white/5 rounded-xl border border-white/10">
-                        <img src="{{ \App\Support\SiteSettings::imageUrl('logo_header', 'images/logo-header.png') }}" alt="{{ \App\Support\SiteSettings::get('airport_name') }}" width="48" height="48" class="h-12 w-auto object-contain">
+                <div class="flex items-center gap-3.5">
+                    <div class="p-2 bg-white/5 rounded-xl border border-white/10 shrink-0">
+                        <img src="{{ \App\Support\SiteSettings::imageUrl('logo_header', 'images/logo-header.png') }}" alt="{{ \App\Support\SiteSettings::get('airport_name') }}" width="48" height="48" class="h-11 w-auto object-contain">
                     </div>
-                    <div>
-                        <div class="text-white font-extrabold text-xl leading-tight">{{ \App\Support\SiteSettings::get('airport_name') }}</div>
-                        <div class="text-gold-light/90 font-medium text-xs mt-1 uppercase tracking-wide">Kota Cirebon, Jawa Barat</div>
+                    <div class="min-w-0">
+                        <div class="text-white font-bold text-lg leading-snug">{{ \App\Support\SiteSettings::get('airport_name') }}</div>
+                        <div class="text-gold-light/90 font-medium text-xs mt-0.5">Kota Cirebon, Jawa Barat</div>
                     </div>
                 </div>
                 <address class="not-italic text-sm leading-relaxed mb-4">
