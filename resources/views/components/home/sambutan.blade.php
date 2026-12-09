@@ -22,9 +22,9 @@
                             <img src="{{ $sambutan['foto'] }}" alt="{{ $sambutan['nama'] }}" width="300" height="375" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_18%]">
                         </picture>
                     </div>
-                    <div class="mt-2.5 text-center lg:text-left">
+                    <div class="mt-3 text-center">
                         <h3 class="font-sans text-base font-extrabold text-navy leading-snug">{{ $sambutan['nama'] }}</h3>
-                        <p class="text-text-muted text-sm leading-snug mt-1 lg:whitespace-nowrap">{{ $sambutan['jabatan'] }}</p>
+                        <p class="text-text-muted text-sm leading-snug mt-1">{{ $sambutan['jabatan'] }}</p>
                     </div>
                 </div>
             </div>
