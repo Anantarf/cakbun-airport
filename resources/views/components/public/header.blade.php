@@ -25,25 +25,25 @@
 @endphp
 <header class="fixed inset-x-0 top-0 z-50 w-full overflow-x-clip transition duration-300 ease-out"
         x-data="{ mobileOpen: false, scrolled: false, transparent: {{ $transparent ? 'true' : 'false' }} }"
-        x-init="scrolled = (window.scrollY > 10)"
-        @scroll.window.passive.debounce.100ms="scrolled = (window.scrollY > 10)"
+        x-init="scrolled = (window.scrollY > 24)"
+        @scroll.window.passive.throttle.50ms="scrolled = (window.scrollY > 24)"
         :class="(transparent && !scrolled) ? 'bg-transparent' : 'bg-white shadow-md border-b border-border-soft'">
 
     <x-public.announcement-banner />
 
     <!-- Main header -->
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 ease-out lg:px-6"
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-[height,padding] duration-300 ease-out lg:px-6"
          :class="(transparent && !scrolled) ? 'h-20 md:h-24 py-4' : 'h-16 md:h-20 py-2'">
 
         <a href="{{ route('home') }}" class="group flex min-w-0 shrink-0 items-center py-2">
             <img src="{{ \App\Support\SiteSettings::imageUrl('logo_header', 'images/logo-header.png') }}" alt="{{ \App\Support\SiteSettings::get('airport_name') }}"
                     width="176" height="44"
-                    class="h-10 w-auto max-w-[11rem] object-contain transition-transform duration-300 group-hover:scale-[1.02] md:h-11 md:max-w-[13rem]"
+                    class="h-10 w-auto max-w-[11rem] object-contain transition-[transform,filter] duration-300 group-hover:scale-[1.02] md:h-11 md:max-w-[13rem]"
                     :class="(transparent && !scrolled) ? 'brightness-0 invert drop-shadow-md' : 'drop-shadow-md'">
         </a>
 
         <!-- Desktop nav -->
-        <nav class="hidden min-w-0 flex-1 items-center justify-center gap-2 lg:flex xl:gap-4" :class="(transparent && !scrolled) ? 'text-white' : 'text-navy'">
+        <nav class="hidden min-w-0 flex-1 items-center justify-center gap-2 transition-colors duration-300 lg:flex xl:gap-4" :class="(transparent && !scrolled) ? 'text-white' : 'text-navy'">
             <a href="{{ route('home') }}" class="group relative px-2 py-2 text-sm font-bold hover:text-gold transition-colors">
                 Beranda
                 <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gold transition duration-300 group-hover:w-[calc(100%-1.5rem)] rounded-full"></span>
@@ -92,7 +92,7 @@
         </nav>
 
         <!-- Mobile menu button -->
-        <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-navigation" class="lg:hidden p-2.5 -mr-2.5 hover:bg-white/10 rounded-lg transition-colors" :class="(transparent && !scrolled) ? 'text-white' : 'text-navy'" aria-label="Menu">
+        <button type="button" @click="mobileOpen = !mobileOpen" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-navigation" class="lg:hidden p-2.5 -mr-2.5 hover:bg-white/10 rounded-lg transition-colors duration-300" :class="(transparent && !scrolled) ? 'text-white' : 'text-navy'" aria-label="Menu">
             <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             <svg x-show="mobileOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
