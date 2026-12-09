@@ -12,7 +12,7 @@ Tahap pertama adalah membuat kerangka kosong dengan struktur menu yang sama pers
 
 ### Keputusan Fase 1
 - [x] Lokasi folder: `C:\Users\Ananta Raihan\Kuliah\cakbun`
-- [x] Warna (Kategori 1): sama dengan Kalimarau (Navy + Gold)
+- [x] Warna (Kategori 1): **Opsi 1A — Mega Mendung Royal** (Indigo `#0F2B5B` + Emas Keraton `#D99B00` + motif Mega Mendung halus)
 - [x] Layout Beranda & Hero (Kategori 2): sama dengan Kalimarau
 - [x] Fitur Pembeda Penumpang (Kategori 3): **Hold dulu**
 - [x] Menu SIMADU: tetap ada sebagai placeholder
@@ -184,7 +184,7 @@ Bagian ini berisi rekomendasi pembeda dari website Kalimarau agar Bandara Cakrab
 ### Kategori 1: Identitas Visual, Palet Warna & Aksen Khas Cirebon
 *Diterapkan pada `resources/css/app.css` (`@theme`) dan layout admin custom.*
 
-- [ ] **Opsi 1A — Mega Mendung Royal (Direkomendasikan — Aman & Elegan)**
+- [x] **Opsi 1A — Mega Mendung Royal (Direkomendasikan — Aman & Elegan — DIPILIH)**
   - **Palet:** Primer **Deep Indigo / Royal Cerulean** (`#0F2B5B` / `#133B7C`), Aksen **Emas Keraton** (`#D99B00` / `#F5B82E`), Sekunder **Biru Awan** (`#2B7CC2`), Surface `#F6F8FC`.
   - **Sentuhan Cirebon:** Watermark pola garis lengkung **Mega Mendung** super tipis (opacity 3–5%) pada latar footer, header strip, dan divider antar section.
   - **Kesan:** Tetap formal ala instansi Kemenhub, namun langsung terasa berbeda dan berkarakter Cirebon.

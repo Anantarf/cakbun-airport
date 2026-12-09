@@ -16,36 +16,36 @@ body {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Palet resmi dari desain Figma (src/index.css) */
-  --color-navy: #0c2d6b;
-  --color-navy-dark: #091f4a;
-  --color-navy-light: #1a4799;
-  --color-gold: #F2A900;
-  --color-gold-light: #FFC627;
-  --color-gold-dark: #C08700;
-  --color-gold-ink: #805600;
-  --color-sky: #1e6fb5;
-  --color-sky-dark: #154f82;
-  --color-surface: #f5f7fb;
-  --color-border-soft: #e2e7f0;
-  --color-text-main: #1a1e2c;
-  --color-text-muted: #5c657a;
+  /* Palet Mega Mendung Royal (Bandara Cakrabhuwana Cirebon) */
+  --color-navy: #0F2B5B;
+  --color-navy-dark: #0A1D40;
+  --color-navy-light: #1B458F;
+  --color-gold: #D99B00;
+  --color-gold-light: #F5B82E;
+  --color-gold-dark: #AD7800;
+  --color-gold-ink: #7A5400;
+  --color-sky: #2B7CC2;
+  --color-sky-dark: #1E5D94;
+  --color-surface: #F6F8FC;
+  --color-border-soft: #E0E6F2;
+  --color-text-main: #182032;
+  --color-text-muted: #58637A;
   --color-success: #087443;
   --color-success-soft: #e7f6ee;
   --color-danger: #b42318;
   --color-danger-soft: #fdf0ef;
 
-  /* blue-* dipetakan ke palet navy yang sama, supaya markup lama (bg-blue-900 dst) ikut konsisten */
-  --color-blue-50: #eef2f8;
-  --color-blue-100: #dce5f1;
-  --color-blue-200: #b9cbe3;
-  --color-blue-300: #8faed0;
-  --color-blue-400: #4a7fc2;
-  --color-blue-500: #1e6fb5;
-  --color-blue-600: #1a4799;
-  --color-blue-700: #123a80;
-  --color-blue-800: #0c2d6b;
-  --color-blue-900: #091f4a;
+  /* blue-* dipetakan ke palet Indigo Royal Mega Mendung */
+  --color-blue-50: #eff4fb;
+  --color-blue-100: #dce7f6;
+  --color-blue-200: #b8ceec;
+  --color-blue-300: #87addf;
+  --color-blue-400: #4c8bd0;
+  --color-blue-500: #2B7CC2;
+  --color-blue-600: #1B458F;
+  --color-blue-700: #143775;
+  --color-blue-800: #0F2B5B;
+  --color-blue-900: #0A1D40;
 }
 
 :focus-visible {
@@ -76,6 +76,17 @@ body {
 
 .surface-card--interactive {
   @apply transition-colors duration-200 hover:border-gold/60;
+}
+
+/* Motif halus Batik Mega Mendung Cirebon (opacity rendah agar tetap tenang dan mudah dibaca) */
+.mega-mendung-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80' fill='none'%3E%3Cpath d='M0 52c14 0 20-12 34-12s18 10 30 10 18-14 34-14 20 12 34 12 16-8 28-8' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1.5'/%3E%3Cpath d='M0 64c14 0 20-12 34-12s18 10 30 10 18-14 34-14 20 12 34 12 16-8 28-8' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1.5'/%3E%3Cpath d='M0 24c16 0 22-10 36-10s18 8 30 8 18-12 34-12 20 10 34 10 14-6 26-6' stroke='%23F5B82E' stroke-opacity='0.04' stroke-width='1.25'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.mega-mendung-surface {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' viewBox='0 0 180 90' fill='none'%3E%3Cpath d='M0 58c16 0 22-13 38-13s20 11 34 11 20-15 38-15 22 13 38 13 18-9 32-9' stroke='%230F2B5B' stroke-opacity='0.038' stroke-width='1.5'/%3E%3Cpath d='M0 72c16 0 22-13 38-13s20 11 34 11 20-15 38-15 22 13 38 13 18-9 32-9' stroke='%232B7CC2' stroke-opacity='0.032' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
 .carousel-indicator::before {

@@ -21,7 +21,7 @@
     </div>
 @endif
 
-<section class="{{ $headerClass }} {{ $border ? 'border-b border-border-soft/70' : '' }}" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, {{ $loadedDelay }})">
+<section class="{{ $headerClass }} mega-mendung-surface {{ $border ? 'border-b border-border-soft/70' : '' }}" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, {{ $loadedDelay }})">
     <div class="{{ $containerClass }} {{ $isCentered ? 'text-center' : 'text-center md:text-left' }}">
         <h1 x-show="loaded"
             x-cloak

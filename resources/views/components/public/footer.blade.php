@@ -1,4 +1,4 @@
-<footer class="bg-navy-dark text-white/70">
+<footer class="bg-navy-dark text-white/70 border-t-2 border-gold/70 mega-mendung-pattern">
     <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <!-- Brand -->
