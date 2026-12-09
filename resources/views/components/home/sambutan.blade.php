@@ -24,7 +24,7 @@
                     </div>
                     <div class="mt-3 text-center">
                         <h3 class="font-sans text-base font-extrabold text-navy leading-snug">{{ $sambutan['nama'] }}</h3>
-                        <p class="text-text-muted text-sm leading-snug mt-1">{{ $sambutan['jabatan'] }}</p>
+                        <p class="text-text-muted text-xs leading-snug mt-1 lg:whitespace-nowrap">{{ $sambutan['jabatan'] }}</p>
                     </div>
                 </div>
             </div>
