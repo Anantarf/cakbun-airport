@@ -1,9 +1,9 @@
 @php
     $faqs = [
-        ['q' => 'Berapa lama saya harus tiba di bandara sebelum keberangkatan?', 'a' => 'Untuk penerbangan domestik, kami menyarankan Anda tiba di bandara minimal 2 jam sebelum waktu keberangkatan yang tertera di tiket. Hal ini untuk memberikan waktu yang cukup untuk proses check-in, penyerahan bagasi, dan pemeriksaan keamanan yang menyeluruh.'],
-        ['q' => 'Apakah di Bandara Cakrabhuwana terdapat fasilitas penginapan?', 'a' => 'Saat ini Bandara Cakrabhuwana belum memiliki fasilitas penginapan atau hotel transit di dalam area bandara. Namun, terdapat berbagai pilihan akomodasi dan hotel terkemuka yang hanya berjarak beberapa menit berkendara dari kawasan bandara.'],
-        ['q' => 'Bagaimana prosedur jika ada barang saya yang tertinggal atau hilang di bandara?', 'a' => 'Jika Anda merasa barang Anda tertinggal di area bandara (di luar pesawat), silakan segera melapor ke petugas Avsec (Aviation Security) atau menuju meja pusat informasi di terminal kedatangan. Anda juga dapat menghubungi kami melalui halaman Kontak.'],
-        ['q' => 'Apakah ada layanan transportasi umum dari/ke bandara?', 'a' => 'Tersedia layanan taksi bandara dan transportasi online yang telah resmi bermitra dengan Bandara Cakrabhuwana. Loket taksi resmi dapat Anda temukan tepat di pintu keluar area kedatangan terminal penumpang.'],
+        ['q' => 'Apakah Bandara Cakrabhuwana melayani penerbangan komersial berjadwal?', 'a' => 'Saat ini Bandara Cakrabhuwana berfokus pada layanan penerbangan non-reguler (charter), kegiatan sekolah penerbang, serta dukungan operasional penerbangan khusus sesuai ketentuan yang berlaku.'],
+        ['q' => 'Kapan jam pelayanan administrasi kantor Bandara Cakrabhuwana?', 'a' => 'Pelayanan administrasi Kantor UPBU Kelas III Cakrabhuwana beroperasi pada hari Senin hingga Jumat pukul 08.00–16.00 WIB. Untuk informasi lebih lanjut, Anda dapat menghubungi kontak resmi bandara.'],
+        ['q' => 'Bagaimana cara mengajukan informasi publik (PPID) atau pengaduan layanan?', 'a' => 'Masyarakat dapat mengakses portal PPID melalui menu PPID di bagian atas halaman, atau menyampaikan pertanyaan dan pengaduan melalui halaman Kontak untuk mendapatkan nomor tiket pelacakan.'],
+        ['q' => 'Bagaimana akses menuju kawasan Bandara Cakrabhuwana?', 'a' => 'Bandara Cakrabhuwana beralamat di Jl. Jenderal Sudirman No. 1, Kel. Kalijaga, Kec. Harjamukti, Kota Cirebon, dan dapat dijangkau melalui jaringan jalan utama Kota Cirebon, Tol Palikanci/Cipali via Gerbang Tol Ciperna, serta dari Stasiun Cirebon Kejaksan maupun Prujakan.'],
     ];
 @endphp
 
