@@ -6,6 +6,16 @@ use App\Support\MediaStorage;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $id
+ * @property string $category
+ * @property string $name
+ * @property string|null $image
+ * @property array|null $details
+ * @property int $order
+ * @property-read string|null $image_url
+ * @property-read string $category_label
+ */
 class Facility extends Model
 {
     public const CATEGORIES = [

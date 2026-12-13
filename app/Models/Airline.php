@@ -9,6 +9,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property string|null $logo
+ * @property string|null $routes
+ * @property bool $is_active
+ * @property int $sort_order
+ * @property-read string|null $logo_url
+ */
 class Airline extends Model
 {
     use HasFactory;

@@ -21,12 +21,15 @@ class HomeController extends Controller
             ->get();
 
         $today = strtolower(now()->locale('id')->dayName);
-        $flightSchedules = FlightSchedule::query()
+        $todayFlightSchedules = FlightSchedule::query()
             ->active()
-            ->whereJsonContains('days', $today)
-            ->orderBy('sort_order')
-            ->take(10)
-            ->get();
+            ->whereJsonContains('days', $today);
+        $flightSchedules = collect(['kedatangan', 'keberangkatan'])
+            ->flatMap(fn (string $type) => (clone $todayFlightSchedules)
+                ->where('type', $type)
+                ->orderBy('sort_order')
+                ->take(5)
+                ->get());
 
         $serviceLinks = PublicServiceLink::query()
             ->active()
@@ -39,15 +42,16 @@ class HomeController extends Controller
             ->first();
 
         $heroImages = [SiteSettings::imageUrl('hero_image', 'images/hero/hero1.jpg')];
-        $facilities = Facility::query()
+        /** @var \Illuminate\Database\Eloquent\Collection<int, Facility> $facilityRecords */
+        $facilityRecords = Facility::query()
             ->orderBy('order')
             ->take(4)
-            ->get()
-            ->map(fn (Facility $facility) => [
-                'title' => $facility->name,
-                'desc' => ! empty($facility->details[0]) ? $facility->details[0] : 'Layanan fasilitas terminal untuk kenyamanan dan kemudahan pengguna jasa.',
-                'img' => $facility->image_url,
-            ]);
+            ->get();
+        $facilities = $facilityRecords->map(fn (Facility $facility) => [
+            'title' => $facility->name,
+            'desc' => ! empty($facility->details[0]) ? $facility->details[0] : 'Layanan fasilitas terminal untuk kenyamanan dan kemudahan pengguna jasa.',
+            'img' => $facility->image_url,
+        ]);
         $welcomeParagraphs = preg_split('/\R{2,}/', SiteSettings::get('welcome_text')) ?: [];
         $sambutan = [
             'nama' => SiteSettings::get('welcome_name'),
@@ -55,16 +59,17 @@ class HomeController extends Controller
             'teks' => array_values(array_filter(array_map('trim', $welcomeParagraphs))),
             'foto' => SiteSettings::imageUrl('welcome_photo', 'images/people/kepala-bandara.jpg'),
         ];
-        $dbMitra = Airline::query()
+        /** @var \Illuminate\Database\Eloquent\Collection<int, Airline> $airlineRecords */
+        $airlineRecords = Airline::query()
             ->active()
             ->ordered()
-            ->get()
-            ->map(fn (Airline $airline) => [
-                'nama' => $airline->name,
-                'rute' => $airline->routes,
-                'logo' => $airline->logo_url,
-                'slug' => $airline->slug,
-            ])
+            ->get();
+        $dbMitra = $airlineRecords->map(fn (Airline $airline) => [
+            'nama' => $airline->name,
+            'rute' => $airline->routes,
+            'logo' => $airline->logo_url,
+            'slug' => $airline->slug,
+        ])
             ->toArray();
 
         $mitra = ! empty($dbMitra) ? $dbMitra : collect(config('home.partner_fallbacks'))->map(fn ($item) => [
@@ -74,6 +79,18 @@ class HomeController extends Controller
             'slug' => $item['slug'],
         ])->toArray();
 
-        return view('home', compact('latestPosts', 'flightSchedules', 'serviceLinks', 'airportStat', 'heroImages', 'facilities', 'sambutan', 'mitra'));
+        $flightLogos = collect($mitra)->pluck('logo', 'nama');
+        $flightSummary = $flightSchedules->map(fn (FlightSchedule $flight) => [
+            'id' => $flight->id,
+            'type' => $flight->type,
+            'airline' => $flight->airline,
+            'logo' => isset($flightLogos[$flight->airline]) ? asset($flightLogos[$flight->airline]) : null,
+            'initials' => collect(explode(' ', $flight->airline))->map(fn ($word) => mb_substr($word, 0, 1))->take(2)->implode(''),
+            'flight_number' => $flight->flight_number ?? '-',
+            'route' => $flight->type === 'keberangkatan' ? $flight->route_to : $flight->route_from,
+            'time' => ($flight->type === 'keberangkatan' ? $flight->departure_time : $flight->arrival_time)?->format('H:i') ?? '-',
+        ]);
+
+        return view('home', compact('latestPosts', 'flightSummary', 'serviceLinks', 'airportStat', 'heroImages', 'facilities', 'sambutan', 'mitra'));
     }
 }

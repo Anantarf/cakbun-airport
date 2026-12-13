@@ -17,7 +17,7 @@
     {{-- Babak 3: Fasilitas, Operasional & Mitra --}}
     <x-home.facilities :facilities="$facilities" />
 
-    <x-home.flight-summary :flight-schedules="$flightSchedules" :mitra="$mitra" />
+    <x-home.flight-summary :flights="$flightSummary" />
 
     <x-home.partners :mitra="$mitra" />
 

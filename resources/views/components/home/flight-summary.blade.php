@@ -1,27 +1,13 @@
 @props([
-    'flightSchedules',
-    'mitra',
+    'flights',
 ])
 
 <!-- Section 4: Jadwal Penerbangan Ringkas -->
-    @php
-        $flightLogos = collect($mitra)->pluck('logo', 'nama')->toArray();
-    @endphp
     <section class="bg-navy-dark py-16 lg:py-24 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 scroll-animate opacity-0 translate-y-4 transition-[opacity,transform] duration-500 ease-out delay-75"
              x-data="{
                 tab: 'kedatangan',
-                flights: {{ \Illuminate\Support\Js::from($flightSchedules->map(function ($f) use ($flightLogos) {
-                    return [
-                        'type' => $f->type,
-                        'airline' => $f->airline,
-                        'logo' => isset($flightLogos[$f->airline]) ? asset($flightLogos[$f->airline]) : null,
-                        'initials' => collect(explode(' ', $f->airline))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode(''),
-                        'flight_number' => $f->flight_number ?? '-',
-                        'route' => $f->type === 'keberangkatan' ? $f->route_to : $f->route_from,
-                        'time' => ($f->type === 'keberangkatan' ? $f->departure_time : $f->arrival_time)?->format('H:i') ?? '-',
-                    ];
-                })) }},
+                flights: {{ \Illuminate\Support\Js::from($flights) }},
                 get filteredFlights() {
                     return this.flights.filter(f => f.type === this.tab).slice(0, 5);
                 }
@@ -65,7 +51,7 @@
 
                     <!-- Table Rows -->
                     <div x-show="filteredFlights.length > 0" x-cloak class="flex flex-col gap-3 md:gap-2">
-                        <template x-for="(flight, index) in filteredFlights" :key="tab + index">
+                        <template x-for="flight in filteredFlights" :key="flight.id">
                             <div class="flex flex-col md:grid md:grid-cols-[1.3fr_2.6fr_1fr_1fr] gap-3 md:gap-4 items-start md:items-center px-5 md:px-6 py-4 bg-[#14233a] rounded-xl hover:bg-[#1a2c49] transition-colors shadow-sm border border-white/5 md:border-transparent">
 
                                 <!-- Top Area (Mobile) -->
