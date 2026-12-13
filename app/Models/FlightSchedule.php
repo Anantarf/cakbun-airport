@@ -5,6 +5,21 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $id
+ * @property string $airline
+ * @property string|null $flight_number
+ * @property string $route_from
+ * @property string $route_to
+ * @property \Illuminate\Support\Carbon|null $departure_time
+ * @property \Illuminate\Support\Carbon|null $arrival_time
+ * @property array|null $days
+ * @property string $type
+ * @property bool $is_active
+ * @property string|null $notes
+ * @property int $sort_order
+ * @property-read string|null $airline_logo_url
+ */
 class FlightSchedule extends Model
 {
     public const AIRPORT_ROUTE = 'Bandara Cakrabhuwana - Cirebon';
